@@ -1,6 +1,6 @@
 
 import { 
-    doc, collection, addDoc, getDoc, getDocs, updateDoc, deleteDoc, 
+    doc, collection, addDoc, getDoc, getDocs, updateDoc, deleteDoc, setDoc,
     query, where, orderBy, limit, Timestamp, arrayUnion, arrayRemove, serverTimestamp 
   } from "firebase/firestore";
   import { db } from "./firebase";
@@ -300,7 +300,7 @@ import {
       const userSnap = await getDoc(userRef);
       
       if (!userSnap.exists()) {
-        await updateDoc(userRef, {
+        await setDoc(userRef, {
           email: user.email,
           name: user.name,
           avatar: user.avatar || '',
@@ -319,4 +319,19 @@ import {
       throw error;
     }
   };
+
+  export const updateProfileImage = async (userId: string, imageUrl: string) => {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, {
+        profileImage: imageUrl,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      return true;
+    } catch (error) {
+      console.error("Error updating profile image:", error);
+      throw error;
+    }
+  };
+  
   

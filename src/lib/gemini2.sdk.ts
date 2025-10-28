@@ -1,5 +1,6 @@
 import { Formula } from '@/types/aptitude';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { generateContentWithFallback } from './geminiModelFallback';
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY);
 
@@ -19,8 +20,6 @@ interface GeneratedQuestion {
 
 export const generateAptitudeQuestion = async (params: GenerateQuestionParams): Promise<GeneratedQuestion> => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-
     const prompt = `Generate a ${params.difficulty} level aptitude question about ${params.topic}.
       Format: ${params.format || 'Conceptual'}
       
@@ -37,9 +36,8 @@ export const generateAptitudeQuestion = async (params: GenerateQuestionParams): 
       
       Make sure the question is challenging but solvable, and provide a clear explanation.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const generatedContent = JSON.parse(response.text());
+    const { text } = await generateContentWithFallback(prompt);
+    const generatedContent = JSON.parse(text);
 
     return generatedContent;
   } catch (error) {
@@ -50,8 +48,6 @@ export const generateAptitudeQuestion = async (params: GenerateQuestionParams): 
 
 export const generateTopicContent = async (topic: string): Promise<string> => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-
     const prompt = `Provide a comprehensive explanation of ${topic} in the context of aptitude and technical interviews.
       Include:
       - Key concepts
@@ -61,9 +57,8 @@ export const generateTopicContent = async (topic: string): Promise<string> => {
       
       Format the response in markdown.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return response.text();
+    const { text } = await generateContentWithFallback(prompt);
+    return text;
   } catch (error) {
     console.error('Error generating topic content:', error);
     throw new Error('Failed to generate topic content. Please try again.');
@@ -72,8 +67,6 @@ export const generateTopicContent = async (topic: string): Promise<string> => {
 
 export const generateFormula = async (topic: string): Promise<Formula> => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-
     const prompt = `Generate a mathematical formula or concept related to ${topic}.
       Return the response in this JSON format:
       {
@@ -83,9 +76,8 @@ export const generateFormula = async (topic: string): Promise<Formula> => {
         "example": "A practical example showing its application"
       }`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return JSON.parse(response.text());
+    const { text } = await generateContentWithFallback(prompt);
+    return JSON.parse(text);
   } catch (error) {
     console.error('Error generating formula:', error);
     throw new Error('Failed to generate formula. Please try again.');

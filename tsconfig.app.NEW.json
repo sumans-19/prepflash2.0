@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitAny": false,
+    "noFallthroughCasesInSwitch": false,
+
+    /* Path Aliases for New Structure */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@features/*": ["./src/features/*"],
+      "@interview/*": ["./src/features/interview/*"],
+      "@chat-practice/*": ["./src/features/chat-practice/*"],
+      "@profile/*": ["./src/features/profile/*"],
+      "@aptitude/*": ["./src/features/aptitude/*"],
+      "@jobs/*": ["./src/features/jobs/*"],
+      "@community/*": ["./src/features/community/*"],
+      "@learning/*": ["./src/features/learning/*"],
+      "@projects/*": ["./src/features/projects/*"],
+      "@resume/*": ["./src/features/resume/*"],
+      "@behavioral/*": ["./src/features/behavioral/*"],
+      "@news/*": ["./src/features/news/*"],
+      "@prep-kit/*": ["./src/features/prep-kit/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@core/*": ["./src/core/*"],
+      "@components/*": ["./src/shared/components/*"],
+      "@layouts/*": ["./src/shared/layouts/*"],
+      "@hooks/*": ["./src/shared/hooks/*"],
+      "@utils/*": ["./src/shared/utils/*"],
+      "@services/*": ["./src/core/services/*"],
+      "@types/*": ["./src/core/types/*"],
+      "@auth/*": ["./src/core/auth/*"],
+      "@config/*": ["./src/core/config/*"],
+      "@constants/*": ["./src/core/constants/*"]
+    }
+  },
+  "include": ["src"]
+}

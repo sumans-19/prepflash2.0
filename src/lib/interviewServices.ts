@@ -2,6 +2,7 @@ import { collection, addDoc, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { VoiceMetrics } from './voiceAnalysis';
+import { generateContentWithFallback } from './geminiModelFallback';
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY);
 
@@ -46,9 +47,7 @@ export const createInterview = async (params: {
   techStack: string[];
 }): Promise<Interview> => {
   try {
-    // Generate questions using Gemini
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-    
+    // Generate questions using Gemini with automatic model fallback
     const prompt = `Generate 5 technical interview questions for a ${params.jobRole} position.
       Industry: ${params.industry}
       Experience Level: ${params.experienceLevel}
@@ -56,9 +55,8 @@ export const createInterview = async (params: {
       
       Format the response as a JSON array of strings containing only the questions.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const questions = JSON.parse(response.text());
+    const { text } = await generateContentWithFallback(prompt);
+    const questions = JSON.parse(text);
 
     const interview: Omit<Interview, 'id'> = {
       userId: params.userId,
@@ -132,8 +130,6 @@ export const analyzeAnswer = async (
   voiceMetrics?: VoiceMetrics
 ): Promise<AnswerFeedback> => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-    
     const prompt = `Analyze this technical interview response:
       Question: ${question}
       Answer: ${answer}
@@ -154,9 +150,8 @@ export const analyzeAnswer = async (
       - suggestions (array of improvement suggestions)
       - overallScore (1-10)`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    return JSON.parse(response.text());
+    const { text } = await generateContentWithFallback(prompt);
+    return JSON.parse(text);
   } catch (error) {
     console.error('Error analyzing answer:', error);
     throw error;

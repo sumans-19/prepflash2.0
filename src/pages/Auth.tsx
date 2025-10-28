@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
+import { Button } from "@components/ui/button";
+import { Input } from "@components/ui/input";
+import { Label } from "@components/ui/label";
 import { Eye, EyeOff, Lock, Mail, UserPlus, UserRound } from "lucide-react";
-import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { AnimatedBackground } from '@components/legacy/AnimatedBackground';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { useNavigate } from "react-router-dom";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { toast } from "sonner";
-import { useUser } from "@/contexts/UserContext";
+import { useUser } from "@core/contexts/legacy/UserContext";
 import { sendEmailVerification } from "firebase/auth";
 
 const Auth = () => {
@@ -111,7 +111,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-background via-muted to-background p-4 relative">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-purple-950/20 p-4 relative">
       <AnimatedBackground />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -119,12 +119,12 @@ const Auth = () => {
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="border-2 backdrop-blur-sm bg-card/50">
-          <CardHeader className="space-y-3">
-            <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[#9b87f5] via-[#8a78d9] to-[#7E69AB] bg-clip-text text-transparent">
+        <Card className="border-2 border-gray-200 dark:border-gray-800 backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 shadow-2xl">
+          <CardHeader className="space-y-3 pb-8">
+            <CardTitle className="text-4xl font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 dark:from-purple-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent text-center">
               {isLogin ? "Welcome Back" : "Create Account"}
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-center text-base text-gray-600 dark:text-gray-400">
               {isLogin
                 ? "Enter your credentials to access your account"
                 : "Fill in the information to create your account"}
@@ -138,17 +138,17 @@ const Auth = () => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: isLogin ? 20 : -20 }}
                 transition={{ duration: 0.3 }}
-                className="space-y-4"
+                className="space-y-5"
               >
                 {!isLogin && (
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
+                    <Label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">Full Name</Label>
                     <div className="relative">
-                      <UserRound className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                      <UserRound className="absolute left-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-500" />
                       <Input
                         id="name"
                         placeholder="John Doe"
-                        className="pl-10"
+                        className="pl-10 h-11 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                       />
@@ -156,47 +156,55 @@ const Auth = () => {
                   </div>
                 )}
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                    <Mail className="absolute left-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-500" />
                     <Input
                       id="email"
                       type="email"
                       placeholder="name@example.com"
-                      className="pl-10"
+                      className="pl-10 h-11 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password" className="text-sm font-medium text-gray-700 dark:text-gray-300">Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                    <Lock className="absolute left-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-500" />
                     <Input
                       id="password"
                       type={showPassword ? "text" : "password"}
-                      className="pl-10 pr-10"
+                      className="pl-10 pr-10 h-11 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="absolute right-0 top-0 h-10 w-10 px-3 py-2"
+                      className="absolute right-0 top-0 h-11 w-11 hover:bg-transparent"
                       onClick={() => setShowPassword(!showPassword)}
                     >
                       {showPassword ? (
-                        <EyeOff className="h-5 w-5 text-muted-foreground" />
+                        <EyeOff className="h-5 w-5 text-gray-400 dark:text-gray-500" />
                       ) : (
-                        <Eye className="h-5 w-5 text-muted-foreground" />
+                        <Eye className="h-5 w-5 text-gray-400 dark:text-gray-500" />
                       )}
                     </Button>
                   </div>
                 </div>
-                {error && <p className="text-sm text-red-500">{error}</p>}
+                {error && (
+                  <motion.p 
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-sm text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded-lg border border-red-200 dark:border-red-800"
+                  >
+                    {error}
+                  </motion.p>
+                )}
                 <Button
-                  className="w-full bg-gradient-to-r from-[#9b87f5] to-[#7E69AB] hover:opacity-90 transition-all"
+                  className="w-full h-11 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
                   onClick={handleSubmit}
                   disabled={isLoading}
                 >
@@ -205,14 +213,14 @@ const Auth = () => {
               </motion.div>
             </AnimatePresence>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="pt-6">
             <div className="w-full text-center">
               <button
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors group inline-flex items-center gap-1"
+                className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group inline-flex items-center gap-1"
               >
                 {isLogin ? "Don't have an account?" : "Already have an account?"}
-                <span className="text-[#9b87f5] group-hover:underline inline-flex items-center gap-1">
+                <span className="text-purple-600 dark:text-purple-400 font-semibold group-hover:underline inline-flex items-center gap-1">
                   {isLogin ? "Sign up" : "Sign in"} 
                   {isLogin && <UserPlus className="h-4 w-4" />}
                 </span>

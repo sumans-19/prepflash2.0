@@ -5,7 +5,7 @@ import { scrapeInternships } from './Scraper.js';
 const app = express();
 const port = 3000;
 
-app.use(cors({ origin: 'http://localhost:8080' }));
+app.use(cors());
 
 app.get('/api/internships', async (req, res) => {
   const { company, location } = req.query;

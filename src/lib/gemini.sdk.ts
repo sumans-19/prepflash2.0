@@ -322,11 +322,34 @@ export async function generateAptitudeBrushUp(params: AptitudeBrushUpParams): Pr
       Explain the fundamental concepts and principles of "${topic}" in a clear and easy-to-understand manner. Use analogies or simple examples where helpful. Aim for a balance between thoroughness and brevity, suitable for a quick review.
 
       ### Formulas
-      List all the important formulas and equations related to "${topic}". Present them clearly, possibly with a brief explanation of each variable involved. Use LaTeX formatting for mathematical expressions where appropriate.
+      List all the important formulas and equations related to "${topic}". 
+      IMPORTANT: Use proper LaTeX formatting for ALL mathematical expressions. Wrap all formulas in dollar signs ($).
+      - Use \\frac{numerator}{denominator} for fractions
+      - Use \\sum_{i=1}^{n} for summations
+      - Use \\bar{x} for bar notation
+      - Use _{subscript} for subscripts and ^{superscript} for superscripts
+      - Use \\sqrt{expression} for square roots
+      
+      Example format:
+      * Mean: $\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}$
+      * Variance: $s^2 = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n-1}$
 
       ### Solved Examples
-      Provide 2-3 diverse example questions that illustrate the application of the concepts and formulas discussed. Show the step-by-step solution for each example, clearly explaining the reasoning behind each step.
-
+      Provide 2-3 diverse example questions that illustrate the application of the concepts and formulas discussed. 
+      Show the step-by-step solution for each example, clearly explaining the reasoning behind each step.
+      
+      IMPORTANT: Use proper LaTeX formatting in the solutions:
+      - Wrap ALL mathematical expressions in dollar signs ($)
+      - Use \\frac{numerator}{denominator} for fractions
+      - Use proper LaTeX syntax for all mathematical operations
+      
+      Format each example as:
+      Example 1: [Title]
+      Problem: [Problem statement]
+      Solution:
+      1. [Step with LaTeX formulas like $\\bar{x} = \\frac{50 + 55 + 60}{3} = 55$]
+      2. [Next step]
+      
       Ensure the language is precise and avoids jargon where possible. The tone should be informative and helpful for someone looking to quickly refresh their understanding of the topic.
     `;
 

@@ -17,7 +17,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-GEMINI_API_KEY = os.getenv("AIzaSyBtb4rhA-s8yICjMMOgXTBSDHYpTnzrub8")
+# Load Gemini API key from environment variable
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
