@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Link, useNavigate } from 'react-router-dom';
 import { useToast } from '@hooks/use-toast';
+import { useAuth } from '@core/contexts/legacy/AuthContext';
+import { ThemeToggle } from '@components/ui/theme-toggle';
 import {
   Tabs,
   TabsContent,
@@ -13,51 +17,33 @@ import { Progress } from '@components/ui/progress';
 import CodeEditor from '@learning/components/webdev/CodeEditor';
 import QuizSection from '@learning/components/webdev/QuizSection';
 import ResourceList from '@learning/components/webdev/ResourceList';
-import { BookOpen, Code, FileCode, HelpCircle, Sun, Moon, Rocket, Star, Zap } from 'lucide-react';
+import { 
+  BookOpen, 
+  Code, 
+  FileCode, 
+  HelpCircle, 
+  Sun, 
+  Moon, 
+  Rocket, 
+  Star, 
+  Zap,
+  Layout,
+  Palette,
+  Terminal,
+  Smartphone,
+  Globe,
+  Cpu,
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  LogOut,
+  UserCircle2,
+  LayoutDashboard
+} from 'lucide-react';
 import WeeklyGoals from '@learning/components/webdev/WeeklyGoals';
 import SetWeeklyGoals from '@learning/components/webdev/SetWeeklyGoals';
 import { Dialog, DialogContent, DialogTrigger } from '@components/ui/dialog';
-
-// Theme toggle component with professional styling
-const ThemeToggle = () => {
-  const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (prefersDark) {
-        setTheme('dark');
-        document.documentElement.classList.add('dark');
-      }
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', newTheme);
-  };
-
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleTheme}
-      className="rounded-full bg-indigo-100/80 dark:bg-indigo-900/50 backdrop-blur-md border border-indigo-200 dark:border-indigo-700 hover:bg-indigo-200 dark:hover:bg-indigo-800 shadow-lg transition-all duration-300"
-      aria-label="Toggle theme"
-    >
-      {theme === 'light' ?
-        <Moon size={20} className="text-indigo-600 dark:text-indigo-300" /> :
-        <Sun size={20} className="text-yellow-500" />
-      }
-    </Button>
-  );
-};
+import { DashboardNav } from '@layouts/DashboardNav';
 
 // Resources data (unchanged)
 const resources = [
@@ -159,6 +145,8 @@ const WeeklyGoalsDialog = ({ children, title, component: Component }) => {
 
 const WebDevelopmentCourse = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { signOut } = useAuth();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -166,508 +154,655 @@ const WebDevelopmentCourse = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  return (
-    <div className="min-h-screen pb-16 relative bg-gradient-to-br from-indigo-50/50 via-purple-50/30 to-blue-50/50 dark:from-gray-900 dark:via-indigo-950/30 dark:to-purple-950/50 transition-all duration-500">
-      {/* Top Bar Section - More Professional */}
-      <div className="mx-4 md:mx-8 mt-4 flex justify-between items-start z-10 relative">
-        <Badge className="mb-4 bg-white/20 hover:bg-white/30 text-gray-800 dark:text-gray-200 transition-all duration-300"></Badge>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          
-          {/* Weekly Goals dialog with professional styling */}
-          <WeeklyGoalsDialog title="Weekly Goals" component={() => <WeeklyGoals courseType="web-development" />}>
-            <Button 
-              size="sm" 
-              variant="outline"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all duration-300"
-            >
-              Weekly Goals
-            </Button>
-          </WeeklyGoalsDialog>
-          
-          {/* Set Weekly Goals dialog with professional styling */}
-          <WeeklyGoalsDialog title="Set Weekly Goals" component={() => <SetWeeklyGoals />}>
-            <Button 
-              size="sm"
-              className="bg-purple-600 hover:bg-purple-700 text-white shadow-md transition-all duration-300"
-            >
-              Set Weekly Goals
-            </Button>
-          </WeeklyGoalsDialog>
-        </div>
-      </div>
-      
-      {/* Enhanced Cosmic Background - Keeping the space theme */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        {/* Stars */}
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={`star-${i}`}
-            className="absolute rounded-full bg-white dark:bg-indigo-100 animate-twinkle"
-            style={{
-              top: `${Math.random() * 100}vh`,
-              left: `${Math.random() * 100}vw`,
-              width: `${Math.random() * 3 + 1}px`,
-              height: `${Math.random() * 3 + 1}px`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${Math.random() * 3 + 2}s`,
-              opacity: Math.random() * 0.7 + 0.3
-            }}
-          />
-        ))}
-        
-        {/* Nebulae */}
-        {[...Array(5)].map((_, i) => (
-          <div
-            key={`nebula-${i}`}
-            className="absolute rounded-full blur-3xl opacity-20 dark:opacity-30 animate-float"
-            style={{
-              background: i % 2 === 0 ? 
-                'radial-gradient(circle, rgba(122,0,255,0.4) 0%, rgba(122,0,255,0) 70%)' : 
-                'radial-gradient(circle, rgba(0,122,255,0.4) 0%, rgba(0,122,255,0) 70%)',
-              top: `${Math.random() * 100}vh`,
-              left: `${Math.random() * 100}vw`,
-              width: `${Math.random() * 300 + 200}px`,
-              height: `${Math.random() * 300 + 200}px`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${Math.random() * 20 + 30}s`,
-            }}
-          />
-        ))}
-      </div>
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      toast({
+        title: "Logged Out",
+        description: "You've been successfully logged out.",
+      });
+      navigate("/auth");
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to log out. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
-      {/* Cosmic Hero Section - UNCHANGED as requested */}
-      <div className="relative bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 text-white py-20 shadow-xl rounded-xl overflow-hidden mx-4 md:mx-8 mt-8 border border-indigo-400/30 dark:border-indigo-700/30">
-        {/* Hero Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          {/* Particle effects */}
-          {[...Array(8)].map((_, i) => (
-            <div
-              key={`particle-${i}`}
-              className="absolute rounded-full bg-white/10 blur-md"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                width: `${Math.random() * 120 + 50}px`,
-                height: `${Math.random() * 120 + 50}px`,
-                transform: `scale(${Math.random() * 0.5 + 0.5})`,
-              }}
-            />
-          ))}
+  // Tech stack items with colors
+  const techStack = [
+    { name: 'HTML5', icon: <Layout className="w-6 h-6" />, color: 'from-orange-500 to-red-500' },
+    { name: 'CSS3', icon: <Palette className="w-6 h-6" />, color: 'from-blue-500 to-indigo-500' },
+    { name: 'JavaScript', icon: <Code className="w-6 h-6" />, color: 'from-yellow-400 to-yellow-600' },
+    { name: 'React', icon: <Cpu className="w-6 h-6" />, color: 'from-cyan-400 to-blue-500' },
+    { name: 'Node.js', icon: <Terminal className="w-6 h-6" />, color: 'from-green-500 to-emerald-600' },
+    { name: 'Responsive', icon: <Smartphone className="w-6 h-6" />, color: 'from-purple-500 to-pink-500' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background via-muted/20 to-background">
+      {/* Custom Navigation with Course Info */}
+      <nav className="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 z-50 shadow-sm">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          {/* Left: PrepFlash Logo + Course Info */}
+          <div className="flex items-center gap-6">
+            <Link to="/" className="text-3xl font-bold flex items-center gap-2 group">
+              <Sparkles className="h-8 w-8 text-purple-600 dark:text-purple-400 drop-shadow-lg group-hover:rotate-12 transition-transform duration-300" />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 dark:from-purple-400 dark:via-blue-400 dark:to-purple-400 tracking-tight">
+                PrepFlash
+              </span>
+            </Link>
+            
+            {/* Course Info Badge */}
+            <div className="hidden lg:flex items-center gap-3 pl-6 border-l border-gray-200 dark:border-gray-700">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 via-blue-600 to-purple-600 dark:from-purple-400 dark:via-blue-400 dark:to-purple-400 rounded-xl flex items-center justify-center shadow-lg">
+                <Code className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h2 className="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 dark:from-purple-400 dark:via-blue-400 dark:to-purple-400 leading-tight">
+                  Web Development
+                </h2>
+                <p className="text-xs text-muted-foreground">Master full-stack development</p>
+              </div>
+            </div>
+          </div>
           
-          {/* Grid lines */}
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDYwaDYwVjBoLTYweiIvPjxwYXRoIGQ9Ik0zMCAwdjYwIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjxwYXRoIGQ9Ik0wIDMwaDYwIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvZz48L3N2Zz4=')]" />
+          {/* Right: Navigation Links + Goals + Theme + Logout */}
+          <div className="flex items-center gap-3">
+            <Link to="/features">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                className="text-sm font-medium hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-200"
+              >
+                <Star className="h-4 w-4 mr-1.5" />
+                <span className="hidden md:inline">Features</span>
+              </Button>
+            </Link>
+            
+            <Link to="/dashboard">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                className="text-sm font-medium hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-200"
+              >
+                <LayoutDashboard className="h-4 w-4 mr-1.5" />
+                <span className="hidden md:inline">Dashboard</span>
+              </Button>
+            </Link>
+            
+            <Link to="/profile">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                className="text-sm font-medium hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-200"
+              >
+                <UserCircle2 className="h-4 w-4 mr-1.5" />
+                <span className="hidden md:inline">Profile</span>
+              </Button>
+            </Link>
+
+            <div className="hidden lg:block w-px h-6 bg-gray-200 dark:bg-gray-700" />
+            
+            <WeeklyGoalsDialog title="Weekly Goals" component={() => <WeeklyGoals courseType="web-development" />}>
+              <Button 
+                size="sm" 
+                variant="outline"
+                className="hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-300 dark:hover:border-purple-700 transition-all duration-200 shadow-sm"
+              >
+                <Star className="w-4 h-4 mr-1.5" />
+                <span className="hidden lg:inline">View Goals</span>
+              </Button>
+            </WeeklyGoalsDialog>
+            
+            <WeeklyGoalsDialog title="Set Weekly Goals" component={() => <SetWeeklyGoals />}>
+              <Button 
+                size="sm"
+                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200"
+              >
+                <Zap className="w-4 h-4 mr-1.5" />
+                <span className="hidden lg:inline">Set Goals</span>
+              </Button>
+            </WeeklyGoalsDialog>
+
+            <ThemeToggle />
+            
+            <Button 
+              onClick={handleLogout} 
+              variant="outline" 
+              size="sm"
+              className="text-sm font-medium border-2 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-700 transition-all duration-200"
+            >
+              <LogOut className="h-4 w-4 mr-1.5" />
+              <span className="hidden md:inline">Logout</span>
+            </Button>
+          </div>
         </div>
-        
-        <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-          <div className="space-y-6 md:w-3/5">
-            <Badge className="bg-white/10 backdrop-blur-md border border-white/20 text-indigo-100 hover:bg-white/20 px-4 py-2 text-sm font-medium transition-all duration-300 shadow-lg">
-              <Rocket className="mr-2 inline-block h-4 w-4" /> Web Development Odyssey
+      </nav>
+
+      {/* Modern Hero Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-7xl mx-auto px-4 md:px-8 pt-24 pb-16"
+      >
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Content */}
+          <div className="space-y-6">
+            <Badge className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
+              <Globe className="w-3 h-3 mr-1" />
+              Full Stack Development
             </Badge>
             
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-              Embark on Your<br/>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-200 to-purple-200">Web Dev Universe</span>
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+              Master Modern
+              <br />
+              <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                Web Development
+              </span>
             </h1>
             
-            <p className="text-lg md:text-xl text-indigo-100 max-w-2xl leading-relaxed">
-              Unlock the secrets of the web. From foundational principles to crafting interactive experiences, prepare for liftoff into a new dimension of development mastery!
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Build stunning, responsive websites and powerful web applications. Learn the complete stack from front-end design to back-end architecture.
             </p>
-            
-            <div className="mt-6">
-              <div className="flex items-center gap-4 text-sm text-indigo-200">
-                <span className="font-semibold">Progress:</span>
-                <Progress value={progress} className="w-64 h-2 bg-white/10" />
-                <span className="font-mono">{progress}% Explored</span>
+
+            {/* Progress Bar */}
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Course Progress</span>
+                <span className="font-semibold text-primary">{progress}%</span>
+              </div>
+              <Progress value={progress} className="h-2" />
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap gap-3 pt-4">
+              <Button size="lg" className="gap-2">
+                <Rocket className="w-4 h-4" />
+                Start Learning
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="gap-2">
+                <FileCode className="w-4 h-4" />
+                View Curriculum
+              </Button>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-4 pt-6">
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-primary">50+</div>
+                <div className="text-xs text-muted-foreground">Lessons</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-primary">20+</div>
+                <div className="text-xs text-muted-foreground">Projects</div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-primary">10+</div>
+                <div className="text-xs text-muted-foreground">Hours</div>
               </div>
             </div>
-            
-            <Button className="mt-4 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white px-6 py-2 rounded-full shadow-lg transition-all duration-300 flex items-center gap-2">
-              <Zap size={18} />
-              Begin Your Journey
-            </Button>
+          </div>
+
+          {/* Right Content - Browser Mockup */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative"
+          >
+            {/* Browser Window */}
+            <div className="bg-card border border-border rounded-xl shadow-2xl overflow-hidden">
+              {/* Browser Header */}
+              <div className="bg-muted/50 border-b border-border px-4 py-3 flex items-center gap-2">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div className="flex-1 flex items-center gap-2 ml-4">
+                  <div className="bg-background rounded px-3 py-1 text-xs text-muted-foreground flex items-center gap-2 flex-1 max-w-sm">
+                    <Globe className="w-3 h-3" />
+                    <span>localhost:3000</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Browser Content - Code Editor Look */}
+              <div className="bg-gradient-to-br from-slate-900 to-slate-800 p-6 font-mono text-sm">
+                <div className="space-y-2">
+                  <div className="flex gap-2">
+                    <span className="text-gray-500">1</span>
+                    <span className="text-purple-400">&lt;div</span>
+                    <span className="text-blue-400">className</span>
+                    <span className="text-white">=</span>
+                    <span className="text-green-400">"container"</span>
+                    <span className="text-purple-400">&gt;</span>
+                  </div>
+                  <div className="flex gap-2 pl-6">
+                    <span className="text-gray-500">2</span>
+                    <span className="text-purple-400">&lt;h1</span>
+                    <span className="text-purple-400">&gt;</span>
+                    <span className="text-white">Welcome to Web Dev</span>
+                    <span className="text-purple-400">&lt;/h1&gt;</span>
+                  </div>
+                  <div className="flex gap-2 pl-6">
+                    <span className="text-gray-500">3</span>
+                    <span className="text-purple-400">&lt;p</span>
+                    <span className="text-purple-400">&gt;</span>
+                    <span className="text-white">Build amazing things</span>
+                    <span className="text-purple-400">&lt;/p&gt;</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <span className="text-gray-500">4</span>
+                    <span className="text-purple-400">&lt;/div&gt;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Code Elements */}
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-4 -right-4 bg-gradient-to-br from-primary to-purple-500 rounded-lg p-3 shadow-lg"
+            >
+              <Code className="w-6 h-6 text-white" />
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-4 -left-4 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg p-3 shadow-lg"
+            >
+              <CheckCircle2 className="w-6 h-6 text-white" />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Tech Stack Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-16"
+        >
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold mb-2">Technologies You'll Master</h2>
+            <p className="text-muted-foreground">Build with modern tools and frameworks</p>
           </div>
           
-          {/* Enhanced 3D Hero Visual */}
-          <div className="hidden md:flex md:w-2/5 justify-center">
-            <div className="relative w-72 h-72">
-              {/* Orbiting circles */}
-              <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '30s' }}>
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full border-2 border-dashed border-indigo-400/40 rounded-full"></div>
-              </div>
-              
-              <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '20s', animationDirection: 'reverse' }}>
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-3/4 border-2 border-dashed border-pink-400/40 rounded-full"></div>
-              </div>
-              
-              {/* Central glowing orb */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full blur-md opacity-60"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-indigo-300 to-purple-400 rounded-full flex items-center justify-center shadow-lg">
-                <Code className="text-white h-16 w-16" />
-              </div>
-              
-              {/* Orbiting elements */}
-              <div
-                className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-orbit"
-                style={{ '--orbit-speed': '15s', '--orbit-size': '36' } as React.CSSProperties}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {techStack.map((tech, index) => (
+              <motion.div
+                key={tech.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="bg-card border border-border rounded-xl p-6 flex flex-col items-center gap-3 hover:shadow-lg transition-all"
               >
-                <div className="w-10 h-10 rounded-full bg-blue-500/80 flex items-center justify-center shadow-lg">
-                  <FileCode className="text-white h-5 w-5" />
+                <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${tech.color} flex items-center justify-center text-white`}>
+                  {tech.icon}
                 </div>
-              </div>
-              
-              <div
-                className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 animate-orbit"
-                style={{
-                  '--orbit-speed': '20s',
-                  '--orbit-size': '36',
-                  animationDelay: '5s',
-                } as React.CSSProperties}
-              >
-                <div className="w-10 h-10 rounded-full bg-purple-500/80 flex items-center justify-center shadow-lg">
-                  <Star className="text-white h-5 w-5" />
-                </div>
-              </div>
-              
-              <div
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 animate-orbit"
-                style={{
-                  '--orbit-speed': '25s',
-                  '--orbit-size': '36',
-                  animationDelay: '2.5s',
-                } as React.CSSProperties}
-              >
-                <div className="w-10 h-10 rounded-full bg-pink-500/80 flex items-center justify-center shadow-lg">
-                  <HelpCircle className="text-white h-5 w-5" />
-                </div>
-              </div>
-            </div>
+                <span className="font-medium text-sm">{tech.name}</span>
+              </motion.div>
+            ))}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      {/* Main Content with Professional UI */}
-      <div className="max-w-6xl mx-auto px-4 mt-12 space-y-8">
-        <Tabs defaultValue="theory" className="animate-fade-in">
-          <TabsList className="grid grid-cols-4 gap-2 md:gap-4 mb-8 p-1.5 rounded-xl bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg">
+      {/* Main Content Tabs */}
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
+        <Tabs defaultValue="theory" className="space-y-8">
+          <TabsList className="inline-flex h-auto p-1 bg-muted rounded-xl w-full max-w-2xl mx-auto grid grid-cols-4">
             <TabsTrigger 
               value="theory" 
-              className="text-lg py-2 px-1 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
-              <BookOpen className="h-5 w-5" /> 
+              className="flex items-center justify-center gap-2 py-3 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <BookOpen className="h-4 w-4" /> 
               <span className="hidden sm:inline">Theory</span>
             </TabsTrigger>
             <TabsTrigger 
               value="resources" 
-              className="text-lg py-2 px-1 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
-              <FileCode className="h-5 w-5" /> 
+              className="flex items-center justify-center gap-2 py-3 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <FileCode className="h-4 w-4" /> 
               <span className="hidden sm:inline">Resources</span>
             </TabsTrigger>
             <TabsTrigger 
               value="quiz" 
-              className="text-lg py-2 px-1 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
-              <HelpCircle className="h-5 w-5" /> 
+              className="flex items-center justify-center gap-2 py-3 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <HelpCircle className="h-4 w-4" /> 
               <span className="hidden sm:inline">Quiz</span>
             </TabsTrigger>
             <TabsTrigger 
               value="practice" 
-              className="text-lg py-2 px-1 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
-              <Code className="h-5 w-5" /> 
+              className="flex items-center justify-center gap-2 py-3 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <Code className="h-4 w-4" /> 
               <span className="hidden sm:inline">Practice</span>
             </TabsTrigger>
           </TabsList>
 
-          {/* Theory Section - Professional Redesign */}
-          <TabsContent value="theory" className="space-y-8">
-            <Card className="border-0 shadow-lg bg-white/95 dark:bg-gray-900/90 backdrop-blur-md rounded-lg transition-all duration-300">
-              <CardHeader className="bg-indigo-600 p-6">
-                <div className="relative z-10">
-                  <Badge className="bg-white/10 text-xs mb-2 font-normal px-2 py-1">
-                    FUNDAMENTALS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold tracking-tight text-white flex items-center">
-                    <BookOpen className="mr-3 h-6 w-6" /> 
-                    Introduction to Web Development
-                  </CardTitle>
-                  <CardDescription className="text-indigo-100 mt-2">
-                    Understanding the foundation of web technologies
-                  </CardDescription>
-                </div>
-              </CardHeader>
-              
-              <CardContent className="p-6 animate-fade-in">
-                <div className="prose max-w-none text-gray-800 dark:text-gray-200">
-                  <p className="text-lg leading-relaxed mb-6">
-                    The web's creation involves a fascinating duality: the visible <strong>front-end</strong>, where user interactions spark, and the hidden <strong>back-end</strong>, the silent engine powering it all.
-                  </p>
-
-                  <h3 className="text-xl font-semibold mt-8 mb-4 text-indigo-700 dark:text-indigo-400 flex items-center gap-2 pb-2 border-b border-indigo-200 dark:border-indigo-800/50">
-                    <Star className="h-5 w-5" /> The Front-End Technologies
-                  </h3>
-                  
-                  <p className="mb-4">The trinity of front-end technologies shapes the user experience:</p>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
-                      <h4 className="font-semibold text-indigo-600 dark:text-indigo-400 mb-2">HTML</h4>
-                      <p className="text-sm">The structural foundation of web pages, defining content elements.</p>
-                    </div>
-                    
-                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
-                      <h4 className="font-semibold text-blue-600 dark:text-blue-400 mb-2">CSS</h4>
-                      <p className="text-sm">The styling language that controls the presentation and layout.</p>
-                    </div>
-                    
-                    <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
-                      <h4 className="font-semibold text-purple-600 dark:text-purple-400 mb-2">JavaScript</h4>
-                      <p className="text-sm">The programming language that adds interactivity to websites.</p>
+          {/* Theory Section - Modern Redesign */}
+          <TabsContent value="theory" className="space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card className="border-border overflow-hidden">
+                <CardHeader className="bg-gradient-to-r from-primary/10 via-purple-500/10 to-pink-500/10 border-b border-border">
+                  <div className="flex items-start justify-between">
+                    <div className="space-y-2">
+                      <Badge variant="secondary" className="mb-2">
+                        <BookOpen className="w-3 h-3 mr-1" />
+                        Fundamentals
+                      </Badge>
+                      <CardTitle className="text-2xl font-bold flex items-center gap-2">
+                        Introduction to Web Development
+                      </CardTitle>
+                      <CardDescription>
+                        Understanding the foundation of web technologies
+                      </CardDescription>
                     </div>
                   </div>
+                </CardHeader>
+              
+                <CardContent className="p-6 md:p-8 space-y-8">
+                  <div className="prose prose-slate max-w-none dark:prose-invert">
+                    <p className="text-lg leading-relaxed text-muted-foreground">
+                      The web's creation involves a fascinating duality: the visible <strong className="text-foreground">front-end</strong>, where user interactions spark, and the hidden <strong className="text-foreground">back-end</strong>, the silent engine powering it all.
+                    </p>
 
-                  <div className="bg-gray-50 dark:bg-gray-800 p-5 rounded-lg mb-8 border border-gray-200 dark:border-gray-700 shadow-sm">
-                    <h4 className="font-semibold mb-3 text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
-                      <Zap className="h-4 w-4" /> Modern Frontend Frameworks
-                    </h4>
-                    <p className="text-gray-700 dark:text-gray-300">
-                      Modern front-end development often leverages frameworks like React, Vue, and Angular – collections of reusable components simplifying the creation of complex interfaces.
+                    <div className="mt-8 space-y-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                          <Layout className="w-5 h-5 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold">The Front-End Technologies</h3>
+                      </div>
+                      
+                      <p className="text-muted-foreground">The trinity of front-end technologies shapes the user experience:</p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
+                        <motion.div 
+                          whileHover={{ scale: 1.02, y: -4 }}
+                          className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 p-6 rounded-xl border border-orange-200 dark:border-orange-800 shadow-sm"
+                        >
+                          <div className="flex items-center gap-2 mb-3">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white font-bold text-sm">
+                              H
+                            </div>
+                            <h4 className="font-bold text-lg">HTML5</h4>
+                          </div>
+                          <p className="text-sm text-muted-foreground">The structural foundation of web pages, defining content elements and semantic markup.</p>
+                        </motion.div>
+                        
+                        <motion.div 
+                          whileHover={{ scale: 1.02, y: -4 }}
+                          className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 p-6 rounded-xl border border-blue-200 dark:border-blue-800 shadow-sm"
+                        >
+                          <div className="flex items-center gap-2 mb-3">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
+                              C
+                            </div>
+                            <h4 className="font-bold text-lg">CSS3</h4>
+                          </div>
+                          <p className="text-sm text-muted-foreground">The styling language that controls the presentation, layout, and responsive design.</p>
+                        </motion.div>
+                        
+                        <motion.div 
+                          whileHover={{ scale: 1.02, y: -4 }}
+                          className="bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 p-6 rounded-xl border border-yellow-200 dark:border-yellow-800 shadow-sm"
+                        >
+                          <div className="flex items-center gap-2 mb-3">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-white font-bold text-sm">
+                              JS
+                            </div>
+                            <h4 className="font-bold text-lg">JavaScript</h4>
+                          </div>
+                          <p className="text-sm text-muted-foreground">The programming language that adds interactivity and dynamic behavior to websites.</p>
+                        </motion.div>
+                      </div>
+
+                      <div className="bg-primary/5 border border-primary/20 p-6 rounded-xl mt-6">
+                        <div className="flex items-start gap-3">
+                          <Zap className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold mb-2">Modern Frontend Frameworks</h4>
+                            <p className="text-sm text-muted-foreground">
+                              Modern front-end development often leverages frameworks like React, Vue, and Angular – collections of reusable components simplifying the creation of complex interfaces.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-12 space-y-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                          <Terminal className="w-5 h-5 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold">The Back-End Systems</h3>
+                      </div>
+                      
+                      <p className="text-muted-foreground">The back-end handles the server-side operations:</p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
+                        <motion.div whileHover={{ scale: 1.02 }} className="flex items-start gap-4 p-5 bg-card border border-border rounded-xl">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0">
+                            <Code className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold mb-1">Server-side Processing</h4>
+                            <p className="text-sm text-muted-foreground">The calculations and logic behind the scenes.</p>
+                          </div>
+                        </motion.div>
+                        
+                        <motion.div whileHover={{ scale: 1.02 }} className="flex items-start gap-4 p-5 bg-card border border-border rounded-xl">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
+                            <FileCode className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold mb-1">Database Management</h4>
+                            <p className="text-sm text-muted-foreground">Storing and retrieving application data.</p>
+                          </div>
+                        </motion.div>
+                        
+                        <motion.div whileHover={{ scale: 1.02 }} className="flex items-start gap-4 p-5 bg-card border border-border rounded-xl">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                            <Globe className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold mb-1">API Development</h4>
+                            <p className="text-sm text-muted-foreground">Creating interfaces for data exchange between systems.</p>
+                          </div>
+                        </motion.div>
+                        
+                        <motion.div whileHover={{ scale: 1.02 }} className="flex items-start gap-4 p-5 bg-card border border-border rounded-xl">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center flex-shrink-0">
+                            <CheckCircle2 className="w-5 h-5 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold mb-1">User Authentication</h4>
+                            <p className="text-sm text-muted-foreground">Verifying user identities and managing access control.</p>
+                          </div>
+                        </motion.div>
+                      </div>
+
+                      <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 p-6 rounded-xl mt-6">
+                        <div className="flex items-start gap-3">
+                          <Terminal className="h-5 w-5 text-green-600 dark:text-green-400 mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold mb-2">Popular Back-End Technologies</h4>
+                            <p className="text-sm text-muted-foreground">
+                              Back-end development commonly uses languages and frameworks like Node.js, Python (Django, Flask), Ruby on Rails, PHP, and Java Spring Boot to build robust server-side applications.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-12 space-y-6">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                          <Rocket className="w-5 h-5 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold">The Full Stack Journey</h3>
+                      </div>
+
+                      <p className="text-muted-foreground">
+                        The path to becoming a proficient web developer involves mastering both front-end and back-end technologies. This "full-stack" approach empowers you to create complete web applications from start to finish.
+                      </p>
+
+                      <div className="bg-gradient-to-br from-card to-muted/20 border border-border p-6 rounded-xl not-prose">
+                        <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                          <ArrowRight className="w-5 h-5 text-primary" />
+                          Development Workflow
+                        </h4>
+                        <div className="space-y-3">
+                          {[
+                            { step: 1, title: 'Planning & Design', desc: 'Define requirements and create wireframes/mockups' },
+                            { step: 2, title: 'Front-End Development', desc: 'Build the user interface and client-side functionality' },
+                            { step: 3, title: 'Back-End Development', desc: 'Create server, database, and APIs' },
+                            { step: 4, title: 'Testing & Debugging', desc: 'Ensure functionality and fix issues' },
+                            { step: 5, title: 'Deployment & Maintenance', desc: 'Launch and continually improve' },
+                          ].map((item) => (
+                            <div key={item.step} className="flex items-start gap-3">
+                              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center flex-shrink-0 text-white text-sm font-bold">
+                                {item.step}
+                              </div>
+                              <div>
+                                <span className="font-semibold">{item.title}</span>: <span className="text-muted-foreground">{item.desc}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6 not-prose mt-6">
+                        <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/10 dark:to-red-950/10 p-6 rounded-xl border border-orange-200 dark:border-orange-800">
+                          <h4 className="font-bold mb-4 flex items-center gap-2">
+                            <Layout className="w-5 h-5 text-orange-600" />
+                            Front-End Skills
+                          </h4>
+                          <ul className="space-y-2.5">
+                            {['HTML5 & Semantic Markup', 'CSS & Layout Techniques', 'JavaScript & DOM Manipulation', 'React, Vue, or Angular', 'Responsive Design'].map((skill) => (
+                              <li key={skill} className="flex items-center gap-2 text-sm">
+                                <CheckCircle2 className="w-4 h-4 text-orange-600 flex-shrink-0" />
+                                <span>{skill}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/10 dark:to-emerald-950/10 p-6 rounded-xl border border-green-200 dark:border-green-800">
+                          <h4 className="font-bold mb-4 flex items-center gap-2">
+                            <Terminal className="w-5 h-5 text-green-600" />
+                            Back-End Skills
+                          </h4>
+                          <ul className="space-y-2.5">
+                            {['Server-side Programming', 'Database Management', 'API Development', 'Authentication & Security', 'Server Configuration'].map((skill) => (
+                              <li key={skill} className="flex items-center gap-2 text-sm">
+                                <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+                                <span>{skill}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div className="bg-primary/5 border border-primary/20 p-6 rounded-xl not-prose mt-6">
+                        <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                          <Star className="w-5 h-5 text-primary" />
+                          Why Learn Web Development?
+                        </h4>
+                        <div className="grid md:grid-cols-3 gap-4">
+                          {[
+                            { title: 'High Demand', desc: 'Web developers are consistently among the most sought-after professionals in the tech industry.', color: 'from-blue-500 to-indigo-500' },
+                            { title: 'Creative Freedom', desc: 'Express your creativity while solving complex problems with elegant solutions.', color: 'from-purple-500 to-pink-500' },
+                            { title: 'Remote Work', desc: 'Enjoy the flexibility of working from anywhere with just a computer and internet connection.', color: 'from-green-500 to-emerald-500' },
+                          ].map((benefit) => (
+                            <div key={benefit.title} className="bg-card border border-border p-4 rounded-lg">
+                              <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${benefit.color} mb-3 flex items-center justify-center`}>
+                                <CheckCircle2 className="w-5 h-5 text-white" />
+                              </div>
+                              <h5 className="font-semibold mb-2">{benefit.title}</h5>
+                              <p className="text-sm text-muted-foreground">{benefit.desc}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </TabsContent>
+
+          {/* Resources Section */}
+          <TabsContent value="resources">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <ResourceList resources={resources} />
+            </motion.div>
+          </TabsContent>
+
+          {/* Quiz Section */}
+          <TabsContent value="quiz">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <QuizSection />
+            </motion.div>
+          </TabsContent>
+
+          {/* Practice Section */}
+          <TabsContent value="practice">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card className="border-border">
+                <CardHeader className="bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-red-500/10 border-b border-border">
+                  <div className="space-y-2">
+                    <Badge variant="secondary">
+                      <Code className="w-3 h-3 mr-1" />
+                      Hands-On Practice
+                    </Badge>
+                    <CardTitle className="text-2xl font-bold">
+                      Interactive Coding Environment
+                    </CardTitle>
+                    <CardDescription>
+                      Apply what you've learned in a real coding environment
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="p-6 space-y-6">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2">Task: Create a Simple Button Component</h3>
+                    <p className="text-muted-foreground">
+                      Practice your HTML and CSS skills by creating a styled button component.
                     </p>
                   </div>
-
-                  <h3 className="text-xl font-semibold mt-10 mb-4 text-blue-700 dark:text-blue-400 flex items-center gap-2 pb-2 border-b border-blue-200 dark:border-blue-800/50">
-                    <Star className="h-5 w-5" /> The Back-End Systems
-                  </h3>
                   
-                  <p className="mb-4">The back-end handles the server-side operations:</p>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 my-6">
-                    <div className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <div className="bg-blue-100 dark:bg-blue-900/50 p-2 rounded-full">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-blue-600 dark:text-blue-400">
-                          <path d="M20 16l-4-4 4-4" />
-                          <path d="M4 8l4 4-4 4" />
-                          <path d="M16 4l-8 16" />
-                        </svg>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Server-side Processing</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">The calculations and logic behind the scenes.</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <div className="bg-green-100 dark:bg-green-900/50 p-2 rounded-full">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-green-600 dark:text-green-400">
-                          <path d="M3 3h18v18H3z" />
-                          <path d="M7 7h10v10H7z" />
-                          <path d="M15 15h2v2h-2z" />
-                        </svg>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">Database Management</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Storing and retrieving application data.</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <div className="bg-purple-100 dark:bg-purple-900/50 p-2 rounded-full">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-purple-600 dark:text-purple-400">
-                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                        </svg>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">API Development</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Creating interfaces for data exchange between systems.</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <div className="bg-orange-100 dark:bg-orange-900/50 p-2 rounded-full">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-orange-600 dark:text-orange-400">
-                          <path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0" />
-                          <path d="M12 16v-8" />
-                          <path d="M12 8h.01" />
-                        </svg>
-                      </div>
-                      <div>
-                        <h4 className="font-medium">User Authentication</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Verifying user identities and managing access control.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-50 dark:bg-gray-800 p-5 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
-  <h4 className="font-semibold mb-3 text-blue-700 dark:text-blue-300 flex items-center gap-2">
-    <Zap className="h-4 w-4" /> Popular Back-End Technologies
-  </h4>
-  <p className="text-gray-700 dark:text-gray-300">
-    Back-end development commonly uses languages and frameworks like Node.js, Python (Django, Flask), Ruby on Rails, PHP, and Java Spring Boot to build robust server-side applications.
-  </p>
-</div>
-
-<h3 className="text-xl font-semibold mt-10 mb-4 text-purple-700 dark:text-purple-400 flex items-center gap-2 pb-2 border-b border-purple-200 dark:border-purple-800/50">
-  <Star className="h-5 w-5" /> The Full Stack Journey
-</h3>
-
-<p className="mb-6">
-  The path to becoming a proficient web developer involves mastering both front-end and back-end technologies. This "full-stack" approach empowers you to create complete web applications from start to finish.
-</p>
-
-<div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-px shadow-xl shadow-indigo-500/20 mb-8">
-  <div className="bg-white dark:bg-gray-900 rounded-[calc(0.75rem-1px)] p-6">
-    <h4 className="text-lg font-semibold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600">Development Workflow</h4>
-    <ol className="space-y-3 text-gray-700 dark:text-gray-300">
-      <li className="flex items-start gap-3">
-        <div className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 mt-0.5">1</div>
-        <div>
-          <span className="font-medium">Planning & Design</span>: Define requirements and create wireframes/mockups
-        </div>
-      </li>
-      <li className="flex items-start gap-3">
-        <div className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 mt-0.5">2</div>
-        <div>
-          <span className="font-medium">Front-End Development</span>: Build the user interface and client-side functionality
-        </div>
-      </li>
-      <li className="flex items-start gap-3">
-        <div className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 mt-0.5">3</div>
-        <div>
-          <span className="font-medium">Back-End Development</span>: Create server, database, and APIs
-        </div>
-      </li>
-      <li className="flex items-start gap-3">
-        <div className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 mt-0.5">4</div>
-        <div>
-          <span className="font-medium">Testing & Debugging</span>: Ensure functionality and fix issues
-        </div>
-      </li>
-      <li className="flex items-start gap-3">
-        <div className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 mt-0.5">5</div>
-        <div>
-          <span className="font-medium">Deployment & Maintenance</span>: Launch and continually improve
-        </div>
-      </li>
-    </ol>
-  </div>
-</div>
-
-<div className="flex flex-col md:flex-row gap-4 mb-8">
-  <div className="flex-1 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 p-5 rounded-lg border border-indigo-100 dark:border-gray-700 shadow-sm">
-    <h4 className="font-semibold mb-3 text-indigo-700 dark:text-indigo-400">Typical Front-End Skills</h4>
-    <ul className="space-y-2 text-gray-700 dark:text-gray-300">
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
-        <span>HTML5 & Semantic Markup</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
-        <span>CSS & Layout Techniques</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
-        <span>JavaScript & DOM Manipulation</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
-        <span>React, Vue, or Angular</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
-        <span>Responsive Design</span>
-      </li>
-    </ul>
-  </div>
-  
-  <div className="flex-1 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 p-5 rounded-lg border border-blue-100 dark:border-gray-700 shadow-sm">
-    <h4 className="font-semibold mb-3 text-blue-700 dark:text-blue-400">Typical Back-End Skills</h4>
-    <ul className="space-y-2 text-gray-700 dark:text-gray-300">
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
-        <span>Server-side Programming</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
-        <span>Database Management</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
-        <span>API Development</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
-        <span>Authentication & Security</span>
-      </li>
-      <li className="flex items-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
-        <span>Server Configuration</span>
-      </li>
-    </ul>
-  </div>
-</div>
-
-<div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/30 p-5 rounded-lg shadow-sm">
-  <h4 className="font-semibold text-blue-800 dark:text-blue-300 flex items-center gap-2 mb-3">
-    <HelpCircle className="h-4 w-4" /> Why Learn Web Development?
-  </h4>
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-gray-700 dark:text-gray-300">
-    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700">
-      <h5 className="font-medium text-indigo-600 dark:text-indigo-400 mb-2">High Demand</h5>
-      <p className="text-sm">Web developers are consistently among the most sought-after professionals in the tech industry.</p>
-    </div>
-    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700">
-      <h5 className="font-medium text-indigo-600 dark:text-indigo-400 mb-2">Creative Freedom</h5>
-      <p className="text-sm">Express your creativity while solving complex problems with elegant solutions.</p>
-    </div>
-    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700">
-      <h5 className="font-medium text-indigo-600 dark:text-indigo-400 mb-2">Remote Work</h5>
-      <p className="text-sm">Enjoy the flexibility of working from anywhere with just a computer and internet connection.</p>
-    </div>
-  </div>
-</div>
-</div>
-</CardContent>
-</Card>
-</TabsContent>
-
-{/* Resources Section */}
-<TabsContent value="resources" className="min-h-[500px]">
-<ResourceList resources={resources} />
-</TabsContent>
-
-{/* Quiz Section */}
-<TabsContent value="quiz" className="min-h-[500px]">
-<QuizSection />
-</TabsContent>
-
-{/* Practice Section */}
-<TabsContent value="practice" className="min-h-[500px]">
-<Card className="border-0 shadow-lg bg-white/95 dark:bg-gray-900/90 backdrop-blur-md">
-<CardHeader className="bg-purple-600">
-  <div className="relative z-10">
-    <Badge className="bg-white/10 text-xs mb-2 font-normal px-2 py-1">
-      HANDS-ON PRACTICE
-    </Badge>
-    <CardTitle className="text-2xl font-bold tracking-tight text-white flex items-center">
-      <Code className="mr-3 h-6 w-6" /> 
-      Interactive Coding Environment
-    </CardTitle>
-    <CardDescription className="text-purple-100 mt-2">
-      Apply what you've learned in a real coding environment
-    </CardDescription>
-  </div>
-</CardHeader>
-
-<CardContent className="p-6">
-  <div className="mb-6">
-    <h3 className="text-lg font-semibold mb-2 text-purple-700 dark:text-purple-400">Task: Create a Simple Button Component</h3>
-    <p className="text-gray-700 dark:text-gray-300 mb-4">
-      Practice your HTML and CSS skills by creating a styled button component.
-    </p>
-  </div>
-  
-  <div className="bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden mb-6">
-    <CodeEditor 
-      initialCode={`
-<!-- Create a button with these requirements: -->
+                  <div className="bg-muted/50 rounded-lg overflow-hidden border border-border">
+                    <CodeEditor 
+                      defaultCode={`<!-- Create a button with these requirements: -->
 <!-- 1. Use proper HTML5 semantic elements -->
 <!-- 2. Style it with CSS to have rounded corners -->
 <!-- 3. Add a hover effect -->
@@ -681,154 +816,141 @@ const WebDevelopmentCourse = () => {
   .custom-button {
     /* Your styles here */
   }
-</style>
-      `}
-      language="html"
-      height="300px"
-    />
-  </div>
-  
-  <div className="flex gap-3 justify-end">
-    <Button 
-      variant="outline" 
-      className="border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/50"
-      onClick={() => toast({
-        title: "Hint",
-        description: "Try using padding, border-radius, and transition properties for a smooth effect.",
-      })}
-    >
-      Get Hint
-    </Button>
-    
-    <Button 
-      className="bg-purple-600 hover:bg-purple-700" 
-      onClick={() => toast({
-        title: "Code submitted!",
-        description: "Great job on completing the practice exercise.",
-      })}
-    >
-      Submit Solution
-    </Button>
-  </div>
-</CardContent>
-</Card>
-</TabsContent>
-</Tabs>
-</div>
-
-{/* Community Section */}
-<div className="max-w-6xl mx-auto px-4 mt-16">
-<Card className="border-0 overflow-hidden shadow-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white">
-<CardContent className="p-8">
-  <div className="flex flex-col md:flex-row gap-8 items-center">
-    <div className="md:w-2/3 space-y-4">
-      <Badge className="bg-white/10 backdrop-blur-md text-white hover:bg-white/20 px-3 py-1">
-        JOIN THE COMMUNITY
-      </Badge>
-      <h2 className="text-3xl font-bold tracking-tight">Connect with Fellow Space Travelers</h2>
-      <p className="text-purple-100">
-        Share your journey, ask questions, and collaborate with other developers exploring the web development universe.
-      </p>
-      <div className="flex gap-3 mt-4">
-        <Button className="bg-white text-purple-700 hover:bg-purple-100">
-          Join Discord
-        </Button>
-        <Button variant="outline" className="border-white/30 text-white hover:bg-white/10">
-          Browse Forums
-        </Button>
+</style>`}
+                    />
+                  </div>
+                  
+                  <div className="flex gap-3 justify-end">
+                    <Button 
+                      variant="outline"
+                      onClick={() => toast({
+                        title: "Hint",
+                        description: "Try using padding, border-radius, and transition properties for a smooth effect.",
+                      })}
+                    >
+                      <HelpCircle className="w-4 h-4 mr-2" />
+                      Get Hint
+                    </Button>
+                    
+                    <Button 
+                      onClick={() => toast({
+                        title: "Code submitted!",
+                        description: "Great job on completing the practice exercise.",
+                      })}
+                    >
+                      <CheckCircle2 className="w-4 h-4 mr-2" />
+                      Submit Solution
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </TabsContent>
+        </Tabs>
       </div>
-    </div>
-    
-    <div className="md:w-1/3 flex justify-center">
-      {/* Abstract community illustration */}
-      <div className="relative w-48 h-48">
-        <div className="absolute inset-0 bg-white/10 backdrop-blur-md rounded-full"></div>
-        
-        {/* Community nodes */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-purple-400/80 rounded-full flex items-center justify-center">
-          <div className="h-16 w-16 bg-white/90 rounded-full flex items-center justify-center">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-purple-600">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+
+      {/* Community Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="max-w-7xl mx-auto px-4 md:px-8 py-16"
+      >
+        <Card className="border-border overflow-hidden bg-gradient-to-br from-primary/10 via-purple-500/10 to-pink-500/10">
+          <CardContent className="p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="space-y-6">
+                <Badge variant="secondary">
+                  <Globe className="w-3 h-3 mr-1" />
+                  Join the Community
+                </Badge>
+                <h2 className="text-3xl md:text-4xl font-bold">Connect with Fellow Developers</h2>
+                <p className="text-muted-foreground text-lg">
+                  Share your journey, ask questions, and collaborate with other developers exploring the web development universe.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-4">
+                  <Button size="lg">
+                    <Star className="w-4 h-4 mr-2" />
+                    Join Discord
+                  </Button>
+                  <Button size="lg" variant="outline">
+                    <FileCode className="w-4 h-4 mr-2" />
+                    Browse Forums
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-center">
+                <div className="relative w-64 h-64">
+                  {/* Central Hub */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-0"
+                  >
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center">
+                      <Code className="w-10 h-10 text-white" />
+                    </div>
+                    
+                    {/* Orbiting Nodes */}
+                    {[0, 60, 120, 180, 240, 300].map((angle, i) => {
+                      const radian = (angle * Math.PI) / 180;
+                      const x = Math.cos(radian) * 100;
+                      const y = Math.sin(radian) * 100;
+                      
+                      return (
+                        <motion.div
+                          key={i}
+                          animate={{ scale: [1, 1.2, 1] }}
+                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                          className="absolute w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"
+                          style={{
+                            top: `calc(50% + ${y}px)`,
+                            left: `calc(50% + ${x}px)`,
+                            transform: 'translate(-50%, -50%)',
+                          }}
+                        >
+                          <div className="w-6 h-6 bg-white rounded-full"></div>
+                        </motion.div>
+                      );
+                    })}
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+
+      {/* Footer */}
+      <footer className="bg-muted/30 border-t border-border py-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-purple-500 rounded-lg flex items-center justify-center">
+                <Code className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-semibold">Web Development Course</span>
+            </div>
+            
+            <div className="text-muted-foreground text-sm text-center">
+              Master modern web development with hands-on projects and expert guidance.
+            </div>
+            
+            <div className="flex gap-2">
+              <Button variant="ghost" size="icon">
+                <Globe className="w-4 h-4" />
+              </Button>
+              <Button variant="ghost" size="icon">
+                <Code className="w-4 h-4" />
+              </Button>
+              <Button variant="ghost" size="icon">
+                <FileCode className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
         </div>
-        
-        {/* Connecting lines and nodes */}
-        {[...Array(6)].map((_, i) => {
-          const angle = (i * Math.PI * 2) / 6;
-          const distance = 80;
-          const x = Math.cos(angle) * distance;
-          const y = Math.sin(angle) * distance;
-          
-          return (
-            <React.Fragment key={`connection-${i}`}>
-              <div 
-                className="absolute top-1/2 left-1/2 w-1 bg-white/30"
-                style={{
-                  height: `${distance * 0.8}px`,
-                  transform: `translate(-50%, 0%) rotate(${angle + Math.PI/2}rad)`,
-                  transformOrigin: 'center bottom',
-                }}
-              ></div>
-              
-              <div
-                className="absolute w-8 h-8 bg-indigo-500/80 rounded-full flex items-center justify-center shadow-lg"
-                style={{
-                  top: `calc(50% + ${y}px)`,
-                  left: `calc(50% + ${x}px)`,
-                  transform: 'translate(-50%, -50%)',
-                }}
-              >
-                <div className="h-4 w-4 bg-white/90 rounded-full"></div>
-              </div>
-            </React.Fragment>
-          );
-        })}
-      </div>
-    </div>
-  </div>
-</CardContent>
-</Card>
-</div>
-
-{/* Footer */}
-<footer className="mt-20 bg-indigo-950/30 backdrop-blur-md border-t border-indigo-900/50 py-8">
-<div className="max-w-6xl mx-auto px-4">
-  <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-    <div className="flex items-center gap-2">
-      <Code className="text-indigo-400 h-5 w-5" />
-      <span className="text-indigo-200 font-medium">Web Development Odyssey</span>
-    </div>
-    
-    <div className="text-indigo-300/60 text-sm">
-      Embark on your journey through the cosmos of web development.
-    </div>
-    
-    <div className="flex gap-4">
-      <Button variant="ghost" size="icon" className="text-indigo-300 hover:text-indigo-200 hover:bg-indigo-900/50">
-        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-        </svg>
-      </Button>
-      
-      <Button variant="ghost" size="icon" className="text-indigo-300 hover:text-indigo-200 hover:bg-indigo-900/50">
-        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M24 11.7c0 6.45-5.27 11.68-11.78 11.68-2.07 0-4-.53-5.7-1.45L0 24l2.13-6.27a11.57 11.57 0 0 1-1.7-6.04C.44 5.23 5.72 0 12.23 0 18.72 0 24 5.23 24 11.7M12.22 1.85c-5.46 0-9.9 4.41-9.9 9.83 0 2.15.7 4.14 1.88 5.76L2.96 21.1l3.8-1.2a9.9 9.9 0 0 0 5.46 1.62c5.46 0 9.9-4.4 9.9-9.83a9.88 9.88 0 0 0-9.9-9.83m5.95 12.52c-.08-.12-.27-.19-.56-.33-.28-.14-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.14-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.43a8.64 8.64 0 0 1-1.6-1.98c-.18-.29-.02-.44.12-.58.13-.13.29-.34.43-.5.15-.17.2-.3.29-.48.1-.2.05-.36-.02-.5-.08-.15-.65-1.56-.9-2.13-.24-.58-.48-.48-.65-.48-.17 0-.37-.03-.56-.03-.2 0-.5.08-.77.36-.26.29-1 .98-1 2.4 0 1.4 1.03 2.76 1.17 2.96.14.19 2 3.17 4.93 4.32 2.94 1.15 2.94.77 3.47.72.53-.05 1.7-.7 1.95-1.36.24-.67.24-1.25.17-1.37"/>
-        </svg>
-      </Button>
-      
-      <Button variant="ghost" size="icon" className="text-indigo-300 hover:text-indigo-200 hover:bg-indigo-900/50">
-        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
-        </svg>
-      </Button>
-    </div>
-  </div>
-</div>
-</footer>
+      </footer>
 </div>
 );
 };

@@ -60,12 +60,12 @@ interface Course {
   description: string;
 }
 
-const pathIcons = {
-  "Web Development": <Globe className="w-6 h-6 mr-2" />,
-  "AI/ML": <Brain className="w-6 h-6 mr-2" />,
-  "Mobile Development": <Phone className="w-6 h-6 mr-2" />,
-  "Cloud Computing": <Cloud className="w-6 h-6 mr-2" />,
-  "Game Development": <GamepadIcon className="w-6 h-6 mr-2" />
+const pathIcons: Record<string, string> = {
+  "Web Development": "🌐",
+  "AI/ML": "🤖",
+  "Mobile Development": "📱",
+  "Cloud Computing": "☁️",
+  "Game Development": "🎮"
 };
 
 const learningPaths: { [key: string]: Course[] } = {
@@ -272,50 +272,8 @@ const LearningPath = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted to-background dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
           {/* <DashboardNav /> */}
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 text-white p-6 md:p-12 overflow-hidden relative">
-      {/* Enhanced Animated Background with multiple layers */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="stars absolute inset-0 z-0"></div>
-        <div className="twinkling absolute inset-0 z-0"></div>
-        <div className="clouds absolute inset-0 z-0"></div>
-        
-        {/* Decorative floating particles */}
-        <div className="particles absolute inset-0 z-0">
-          {Array.from({ length: 25 }).map((_, i) => (
-            <div 
-              key={i}
-              className="absolute rounded-full bg-white/5 backdrop-blur-sm"
-              style={{
-                width: `${Math.random() * 10 + 2}px`,
-                height: `${Math.random() * 10 + 2}px`,
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animation: `float ${Math.random() * 10 + 15}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`
-              }}
-            />
-          ))}
-        </div>
-      </div>
-      
-      {/* Subtle glass morphism orbs */}
-      <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div 
-            key={i}
-            className="absolute rounded-full bg-gradient-to-br from-purple-500/10 to-blue-500/5 backdrop-blur-md"
-            style={{
-              width: `${Math.random() * 300 + 100}px`,
-              height: `${Math.random() * 300 + 100}px`,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animation: `float ${Math.random() * 15 + 30}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 10}s`,
-              opacity: 0.4
-            }}
-          />
-        ))}
-      </div>
+        <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background relative">
+      <DashboardNav />
   
       <motion.div
         className="max-w-6xl mx-auto space-y-12 relative z-10"
@@ -326,40 +284,39 @@ const LearningPath = () => {
         {/* Header Section */}
         <div className="text-center space-y-6">
           <motion.div 
-            className="flex items-center justify-center space-x-3 mb-2"
-            variants={pulseVariant}
-            initial="initial"
-            animate="animate"
+            className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.5 }}
           >
-            <Sparkles className="w-8 h-8 text-yellow-300" />
-            <Rocket className="w-8 h-8 text-blue-300" />
-            <Sparkles className="w-8 h-8 text-yellow-300" />
+            <Rocket className="w-8 h-8 text-primary" />
           </motion.div>
   
           <motion.h1
-            className="text-6xl md:text-7xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 drop-shadow-lg tracking-tight"
-            whileHover={{ scale: 1.03 }}
-            transition={{ type: "spring", stiffness: 300, damping: 10 }}
+            className="text-5xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
             Learning Journey
           </motion.h1>
           
           <motion.p 
-            className="text-gray-300 max-w-2xl mx-auto text-xl backdrop-blur-sm p-5 rounded-xl bg-white/5 border border-white/10 shadow-xl"
+            className="text-muted-foreground max-w-2xl mx-auto text-xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
           >
-            Embark on an epic learning adventure. Choose your path and transform your skills into superpowers.
+            Choose your path and start your journey to mastery with structured courses and hands-on projects
           </motion.p>
         </div>
   
         {/* Course Selector */}
         <motion.div 
-          className="backdrop-blur-lg bg-black/30 border border-white/20 rounded-2xl p-6 shadow-2xl"
+          className="flex justify-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
         >
           <CourseSelector onSelect={handlePathSelect} paths={Object.keys(learningPaths)} />
         </motion.div>
@@ -368,17 +325,14 @@ const LearningPath = () => {
         <AnimatePresence mode="wait">
           {isLoading ? (
             <motion.div 
-              className="flex justify-center items-center h-64"
+              className="flex flex-col justify-center items-center h-64 space-y-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               key="loading"
             >
-              <div className="orbit-spinner">
-                <div className="orbit"></div>
-                <div className="orbit"></div>
-                <div className="orbit"></div>
-              </div>
+              <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+              <p className="text-muted-foreground">Loading courses...</p>
             </motion.div>
           ) : selectedPath && currentCourses.length > 0 ? (
             <motion.div
@@ -391,7 +345,7 @@ const LearningPath = () => {
               <AnimatePresence>
                 {showPathTitle && (
                   <motion.div
-                    className="flex items-center justify-center space-x-4 bg-gradient-to-r from-indigo-900/80 to-purple-900/80 backdrop-blur-lg py-4 px-8 rounded-xl border border-white/20 shadow-lg max-w-max mx-auto"
+                    className="flex items-center justify-center space-x-3 bg-gradient-to-r from-primary/10 to-primary/20 backdrop-blur-sm py-3 px-6 rounded-2xl border border-primary/20 shadow-lg max-w-max mx-auto"
                     initial={{ opacity: 0, y: -20, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ 
@@ -400,26 +354,26 @@ const LearningPath = () => {
                       damping: 20 
                     }}
                   >
-                    <div className="p-2 rounded-full bg-white/10">
+                    <div className="text-3xl">
                       {selectedPath && pathIcons[selectedPath]}
                     </div>
-                    <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-purple-200">{selectedPath} Path</h2>
+                    <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70">{selectedPath} Path</h2>
                   </motion.div>
                 )}
               </AnimatePresence>
   
               <motion.div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
               >
                 {currentCourses.map((course, index) => (
                   <motion.div
                     key={course.type}
                     variants={cardVariant}
                     custom={index}
+                    className="h-full"
                     whileHover={{ 
                       scale: 1.03, 
-                      transition: { duration: 0.2 },
-                      boxShadow: "0 0 25px 5px rgba(139, 92, 246, 0.3)"
+                      transition: { duration: 0.2 }
                     }}
                   >
                     <CourseCard
@@ -440,30 +394,21 @@ const LearningPath = () => {
           className="flex justify-center mt-12"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
         >
-          <motion.button
+          <Button
             onClick={handleStartJourney}
             disabled={!selectedPath}
-            className={`relative group px-16 py-4 text-xl font-bold rounded-full transition-all duration-500 overflow-hidden ${
-              selectedPath ? 'bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white shadow-lg' : 'bg-gray-800 text-gray-400 cursor-not-allowed'
+            size="lg"
+            className={`group px-12 py-7 text-lg font-semibold rounded-2xl transition-all duration-300 ${
+              selectedPath 
+                ? 'bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl hover:shadow-2xl hover:scale-105' 
+                : 'bg-muted text-muted-foreground cursor-not-allowed'
             }`}
-            whileHover={selectedPath ? { scale: 1.05, boxShadow: "0 0 30px 5px rgba(139, 92, 246, 0.5)" } : {}}
-            whileTap={selectedPath ? { scale: 0.95 } : {}}
           >
-            <span className={`absolute inset-0 rounded-full ${selectedPath ? 
-              'bg-gradient-to-r from-purple-500/50 to-blue-500/50 opacity-0 group-hover:opacity-100' : ''} transition-opacity duration-500`}>
-            </span>
-            
-            <span className="relative z-10 flex items-center justify-center space-x-3">
-              <Rocket className={`w-6 h-6 ${selectedPath ? 'text-white' : 'text-gray-500'}`} />
-              <span>{startJourneyText}</span>
-            </span>
-            
-            {selectedPath && (
-              <span className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-600/20 to-blue-600/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-            )}
-          </motion.button>
+            <Rocket className={`w-5 h-5 mr-2 ${selectedPath ? 'group-hover:translate-x-1 transition-transform' : ''}`} />
+            {startJourneyText}
+          </Button>
         </motion.div>
       </motion.div>
   
@@ -471,37 +416,37 @@ const LearningPath = () => {
       <AnimatePresence>
         {modalCourse && (
           <motion.div
-            className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-background/80 backdrop-blur-md flex items-center justify-center z-50 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
           >
             <motion.div
-              className="bg-gradient-to-br from-gray-900 to-purple-900/90 border border-white/20 p-8 rounded-2xl max-w-2xl w-full text-white space-y-6 shadow-2xl"
-              initial={{ scale: 0.8, opacity: 0, y: 20 }}
+              className="bg-card border border-border p-8 rounded-3xl max-w-2xl w-full space-y-6 shadow-2xl"
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: 20 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center space-x-4">
-                <div className={`p-3 rounded-xl bg-gradient-to-br from-white/20 to-white/5 ${modalCourse && getIconColor(modalCourse)}`}>
+                <div className="p-3 rounded-2xl bg-primary/10">
                   {modalCourse && getIcon(modalCourse)}
                 </div>
-                <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-purple-300">
+                <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70">
                   {currentCourses.find(c => c.type === modalCourse)?.title || modalCourse}
                 </h2>
               </div>
               
               <div className="space-y-5">
-                <p className="text-lg text-gray-200 leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   {getCourseDetails(coursePath, modalCourse)}
                 </p>
                 
                 <div className="flex flex-wrap gap-3 pt-2">
                   {["Beginner", "12 weeks", "24 modules", "Certificate"].map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-white/10 rounded-full text-sm font-medium border border-white/10">
+                    <span key={tag} className="px-4 py-2 bg-primary/10 rounded-xl text-sm font-medium border border-primary/20">
                       {tag}
                     </span>
                   ))}
@@ -512,13 +457,14 @@ const LearningPath = () => {
                 <Button 
                   onClick={closeModal} 
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10 hover:text-white"
+                  size="lg"
                 >
                   Close
                 </Button>
                 
                 <Button 
-                  className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-500 hover:to-purple-500"
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90"
                 >
                   Enroll Now
                 </Button>
@@ -527,113 +473,6 @@ const LearningPath = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      
-      {/* CSS for animations */}
-      <style dangerouslySetInnerHTML={{
-        __html: `
-        @keyframes float {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        
-        .stars {
-          background: black url(http://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
-          z-index: 0;
-        }
-        
-        .twinkling {
-          background: transparent url(http://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
-          z-index: 1;
-          animation: twinkle 200s linear infinite;
-        }
-        
-        .clouds {
-          background: transparent url(http://www.script-tutorials.com/demos/360/images/clouds3.png) repeat top center;
-          z-index: 2;
-          opacity: 0.2;
-          animation: clouds 200s linear infinite;
-        }
-        
-        @keyframes twinkle {
-          from {background-position:0 0;}
-          to {background-position:-10000px 5000px;}
-        }
-        
-        @keyframes clouds {
-          from {background-position:0 0;}
-          to {background-position:10000px 0;}
-        }
-        
-        .shadow-glow {
-          box-shadow: 0 0 25px 5px rgba(139, 92, 246, 0.5);
-        }
-        
-        .orbit-spinner {
-          height: 100px;
-          width: 100px;
-          border-radius: 50%;
-          perspective: 800px;
-          position: relative;
-        }
-        
-        .orbit {
-          position: absolute;
-          box-sizing: border-box;
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          border: 3px solid transparent;
-        }
-        
-        .orbit:nth-child(1) {
-          border-top-color: #8b5cf6;
-          animation: orbit-spin 1s linear infinite;
-        }
-        
-        .orbit:nth-child(2) {
-          border-right-color: #6366f1;
-          animation: orbit-spin 1s linear infinite 0.33s;
-        }
-        
-        .orbit:nth-child(3) {
-          border-bottom-color: #ec4899;
-          animation: orbit-spin 1s linear infinite 0.66s;
-        }
-        
-        @keyframes orbit-spin {
-          0% {
-            transform: rotateX(0deg) rotateY(0deg);
-          }
-          100% {
-            transform: rotateX(360deg) rotateY(360deg);
-          }
-        }
-        
-        /* Enhanced particle animations */
-        .particles div {
-          box-shadow: 0 0 10px 2px rgba(139, 92, 246, 0.3);
-          opacity: 0.6;
-        }
-        
-        /* Improved focus states for accessibility */
-        button:focus, a:focus {
-          outline: 2px solid rgba(139, 92, 246, 0.5);
-          outline-offset: 2px;
-        }
-        
-        /* Animated gradient buttons */
-        @keyframes gradientShift {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        
-        .bg-gradient-animated {
-          background-size: 200% 200%;
-          animation: gradientShift 5s ease infinite;
-        }
-        `
-      }} />
     </div>
     </div>
   );

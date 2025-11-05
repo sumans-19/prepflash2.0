@@ -190,32 +190,29 @@ import {
     return (
       <div
         className={cn(
-          "group relative p-8 rounded-2xl transition-all duration-300",
-          "hover:scale-105 hover:shadow-2xl",
-          "animate-fade-in backdrop-blur-sm",
-          "border border-gray-200 dark:border-gray-800",
-          "bg-gradient-to-br",
-          getGradient()
+          "group relative p-6 rounded-2xl transition-all duration-300",
+          "hover:scale-[1.02] hover:shadow-xl",
+          "border border-border bg-card",
+          "cursor-pointer h-full flex flex-col"
         )}
+        onClick={() => onLearnMore(type)}
       >
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-gray-400 to-gray-500 rounded-2xl blur opacity-0 group-hover:opacity-30 transition duration-1000 group-hover:duration-200" />
-        <div className="relative space-y-4">
-          <div className={cn("p-3 w-fit rounded-xl bg-white/50 dark:bg-gray-900/50", getIconColor())}>
-            {getIcon()}
+        <div className="space-y-4 flex-1 flex flex-col">
+          <div className="flex items-center justify-between">
+            <div className={cn("p-3 w-fit rounded-xl bg-primary/10", getIconColor())}>
+              {getIcon()}
+            </div>
           </div>
-          <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">
+          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
             {title}
           </h3>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="text-muted-foreground text-sm leading-relaxed flex-1">
             {description}
           </p>
-          <div className="pt-4">
-            {/* Learn More Link */}
-            <span
-              onClick={() => onLearnMore(type)}
-              className="text-primary text-sm font-semibold cursor-pointer hover:underline hover:text-primary/80 transition"
-            >
-              Learn more →
+          <div className="pt-2 mt-auto">
+            <span className="inline-flex items-center text-primary text-sm font-semibold group-hover:gap-2 transition-all">
+              Learn more
+              <span className="inline-block group-hover:translate-x-1 transition-transform">→</span>
             </span>
           </div>
         </div>

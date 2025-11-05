@@ -198,14 +198,128 @@ const Dashboard = () => {
                     </p>
                 </motion.div>
 
-                {/* Cards Grid with Images */}
+                {/* Featured Mock Interview Section - Full Width */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1, duration: 0.5 }}
+                    className="mb-12 max-w-7xl mx-auto"
+                >
+                    <div
+                        onClick={() => navigate(sections[0].to)}
+                        className="group cursor-pointer"
+                    >
+                        <motion.div
+                            whileHover={{ y: -8 }}
+                            className="relative h-full overflow-hidden rounded-3xl bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 hover:border-purple-400 dark:hover:border-purple-600 shadow-xl hover:shadow-2xl transition-all duration-500"
+                        >
+                            <div className="grid md:grid-cols-2 gap-8 items-center">
+                                {/* Image Side */}
+                                <div className="relative h-96 md:h-full overflow-hidden bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+                                    <img 
+                                        src={sections[0].image} 
+                                        alt={sections[0].title}
+                                        className="w-full h-full object-contain p-12 transform group-hover:scale-110 transition-transform duration-700"
+                                    />
+                                    
+                                    <div 
+                                        className={`absolute inset-0 bg-gradient-to-br ${sections[0].gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
+                                    />
+                                    
+                                    <motion.div 
+                                        whileHover={{ rotate: 360, scale: 1.1 }}
+                                        transition={{ duration: 0.6 }}
+                                        className="absolute top-6 right-6 p-4 rounded-2xl shadow-lg backdrop-blur-sm border-2 border-white/50 dark:border-gray-700"
+                                        style={{ backgroundColor: `${sections[0].accentColor}20` }}
+                                    >
+                                        <div style={{ color: sections[0].accentColor }}>
+                                            {sections[0].icon}
+                                        </div>
+                                    </motion.div>
+
+                                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                        <div className="absolute top-10 left-10 w-2 h-2 bg-yellow-400 rounded-full animate-ping" />
+                                        <div className="absolute bottom-10 right-10 w-2 h-2 bg-pink-400 rounded-full animate-ping" style={{ animationDelay: '0.3s' }} />
+                                    </div>
+                                </div>
+
+                                {/* Content Side */}
+                                <div className="p-8 md:p-12 space-y-6">
+                                    <div className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border border-purple-200 dark:border-purple-800">
+                                        <span className="text-purple-700 dark:text-purple-300 text-sm font-bold uppercase tracking-wider">
+                                            ⭐ Featured
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between">
+                                        <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-pink-600 dark:group-hover:from-purple-400 dark:group-hover:to-pink-400 transition-all">
+                                            {sections[0].title}
+                                        </h2>
+                                        <ArrowRight className="w-8 h-8 text-gray-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transform group-hover:translate-x-2 transition-all" />
+                                    </div>
+                                    
+                                    <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
+                                        {sections[0].description}
+                                    </p>
+                                    
+                                    <ul className="space-y-3 pt-4">
+                                        {sections[0].features.map((feature, i) => (
+                                            <motion.li 
+                                                key={i}
+                                                initial={{ opacity: 0, x: -10 }}
+                                                animate={{ opacity: 1, x: 0 }}
+                                                transition={{ delay: 0.1 * i + 0.2 }}
+                                                className="flex items-center gap-3 text-base text-gray-600 dark:text-gray-400"
+                                            >
+                                                <span 
+                                                    className="h-2 w-2 rounded-full" 
+                                                    style={{ backgroundColor: sections[0].accentColor }}
+                                                />
+                                                {feature}
+                                            </motion.li>
+                                        ))}
+                                    </ul>
+                                    
+                                    <motion.button
+                                        whileHover={{ scale: 1.02 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        className="mt-6 py-4 px-8 rounded-xl font-bold text-white text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 group/btn overflow-hidden relative"
+                                        style={{
+                                            background: `linear-gradient(135deg, ${sections[0].accentColor} 0%, ${sections[0].accentColor}dd 100%)`
+                                        }}
+                                    >
+                                        <span className="relative z-10 flex items-center gap-2">
+                                            <Zap className="w-6 h-6" />
+                                            Start Mock Interview
+                                        </span>
+                                        <motion.div 
+                                            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                                            initial={{ x: '-100%' }}
+                                            whileHover={{ x: '100%' }}
+                                            transition={{ duration: 0.6 }}
+                                        />
+                                    </motion.button>
+                                </div>
+                            </div>
+
+                            <div 
+                                className="absolute -inset-1 rounded-3xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none -z-10"
+                                style={{
+                                    background: `linear-gradient(135deg, ${sections[0].accentColor}40 0%, transparent 100%)`
+                                }}
+                            />
+                        </motion.div>
+                    </div>
+                </motion.div>
+
+                {/* Other Sections Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-                    {sections.map((section, index) => (
+                    {sections.slice(1).map((section, index) => (
                         <motion.div 
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 * index, duration: 0.5 }}
+                            transition={{ delay: 0.1 * (index + 1), duration: 0.5 }}
                             whileHover={{ y: -8, scale: 1.02 }}
                             onClick={() => navigate(section.to)}
                             className="group cursor-pointer"
