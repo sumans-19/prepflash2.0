@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, MessageSquare, X } from 'lucide-react';
-import { FlashCard as FlashCardType } from '../../types/index';
+import { ArrowLeft, MessageSquare, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { FlashCard as FlashCardType } from '@/core/types';
 import FlashCard from './FlashCard';
 import AIChat from './AIChat';
 import GeminiService from '@services/GeminiService3';
 import { jobRoles } from '@/data/jobRoles';
-import { ThemeToggle } from '../ui/theme-toggle';
 import { DashboardNav } from '@layouts/DashboardNav';
 
 const FlashCardPage: React.FC = () => {
@@ -21,6 +20,10 @@ const FlashCardPage: React.FC = () => {
     const cardContainerRef = useRef<HTMLDivElement>(null);
 
     const selectedRole = jobRoles.find(role => role.id === roleId);
+    
+    // Get concept from URL query parameter
+    const searchParams = new URLSearchParams(window.location.search);
+    const selectedConcept = searchParams.get('concept');
 
     useEffect(() => {
         const loadCards = async () => {
@@ -29,7 +32,19 @@ const FlashCardPage: React.FC = () => {
             try {
                 setLoading(true);
                 setError(null);
-                const fetchedCards = await GeminiService.getFlashCards(roleId, 10);
+                
+                // If a concept is selected, generate concept-specific flashcards
+                let conceptPrompt = undefined;
+                if (selectedConcept) {
+                    conceptPrompt = `Generate 10 flashcards specifically about "${selectedConcept}" for a ${roleId} role. Focus only on this concept with detailed explanations and examples.
+                    
+                    IMPORTANT: Return ONLY a valid JSON array. Do not include any text before or after the JSON. Do not use markdown code fences.
+                    Format: [{"id": "1", "topic": "...", "content": "...", "codeExample": "..."}]
+                    
+                    Return only a JSON array with objects containing id, topic, content, and optional codeExample fields.`;
+                }
+                
+                const fetchedCards = await GeminiService.getFlashCards(roleId, 10, conceptPrompt);
                 setCards(fetchedCards);
             } catch (error) {
                 console.error('Error loading flash cards:', error);
@@ -44,7 +59,7 @@ const FlashCardPage: React.FC = () => {
         };
 
         loadCards();
-    }, [roleId]);
+    }, [roleId, selectedConcept]);
 
     const nextCard = () => {
         if (currentCardIndex < cards.length - 1) {
@@ -128,9 +143,8 @@ const FlashCardPage: React.FC = () => {
     return (
         <>
             <div className="min-h-screen bg-gradient-to-br from-background via-muted to-background dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-                  <DashboardNav />
-            <div className="min-h-screen flex flex-col mt-8">
-                <div className="flex-1 max-w-6xl mx-auto w-full px-4 pb-24">
+                <DashboardNav />
+                <div className="container mx-auto px-4 pt-24 pb-12 max-w-7xl">
                     <button
                         onClick={() => navigate(`/prep-options/${roleId}`)}
                         className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -141,16 +155,32 @@ const FlashCardPage: React.FC = () => {
 
                     <div className="text-center mb-10">
                         <h1 className="text-3xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                            {selectedRole?.name} Flash Cards
+                            {selectedConcept 
+                                ? `${selectedConcept} - ${selectedRole?.name}` 
+                                : `${selectedRole?.name} Flash Cards`}
                         </h1>
+                        <div className="flex flex-col items-center gap-2 mb-4">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+                                <span className="text-sm font-medium text-primary">
+                                    📚 Role-Specific Content for {selectedRole?.name}
+                                </span>
+                            </div>
+                            {selectedConcept && (
+                                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20">
+                                    <span className="text-sm font-medium text-secondary">
+                                        🎯 Focused on: {selectedConcept}
+                                    </span>
+                                </div>
+                            )}
+                        </div>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
-                            Use up/down arrow keys or swipe to navigate between cards.
+                            Use <kbd className="px-2 py-1 text-xs font-semibold text-gray-800 bg-gray-100 dark:bg-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded">↑</kbd> <kbd className="px-2 py-1 text-xs font-semibold text-gray-800 bg-gray-100 dark:bg-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded">↓</kbd> arrow keys, buttons, or swipe to navigate between cards.
                         </p>
                     </div>
 
-                    <div className="flex flex-col lg:flex-row gap-6">
+                    <div className="flex flex-col lg:flex-row gap-6 items-start">
                         {/* Main content - Flash Cards */}
-                        <div className="flex-1">
+                        <div className="w-full lg:flex-1 lg:max-w-3xl">
                             {loading ? (
                                 <div className="w-full h-64 rounded-xl border border-border bg-card flex items-center justify-center">
                                     <div className="flex flex-col items-center gap-4">
@@ -161,7 +191,7 @@ const FlashCardPage: React.FC = () => {
                             ) : error ? (
                                 <div className="w-full p-6 rounded-xl border border-destructive/20 bg-destructive/10 text-destructive">
                                     <p className="font-medium mb-2">Error</p>
-                                    <p>{error}</p>
+                                    <p className="break-words">{error}</p>
                                     <button
                                         onClick={handleRetry}
                                         className="mt-4 px-4 py-2 rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-colors"
@@ -188,7 +218,8 @@ const FlashCardPage: React.FC = () => {
                                     {/* Cards container */}
                                     <div
                                         ref={cardContainerRef}
-                                        className="relative min-h-[400px]"
+                                        className="relative mb-6"
+                                        style={{ minHeight: '400px' }}
                                         onTouchStart={handleTouchStart}
                                         onTouchMove={handleTouchMove}
                                         onTouchEnd={handleTouchEnd}
@@ -197,10 +228,10 @@ const FlashCardPage: React.FC = () => {
                                             <div
                                                 key={card.id}
                                                 className={`
-                                                    absolute top-0 left-0 w-full transition-all duration-300
+                                                    transition-all duration-300
                                                     ${index === currentCardIndex
-                                                        ? 'opacity-100 translate-y-0 pointer-events-auto'
-                                                        : 'opacity-0 translate-y-8 pointer-events-none'
+                                                        ? 'opacity-100 relative'
+                                                        : 'opacity-0 absolute top-0 left-0 w-full pointer-events-none'
                                                     }
                                                 `}
                                             >
@@ -211,6 +242,26 @@ const FlashCardPage: React.FC = () => {
                                             </div>
                                         ))}
                                     </div>
+
+                                    {/* Navigation Buttons */}
+                                    <div className="flex items-center justify-center gap-4 relative z-10">
+                                        <button
+                                            onClick={prevCard}
+                                            disabled={currentCardIndex === 0}
+                                            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg"
+                                        >
+                                            <ChevronLeft size={20} />
+                                            <span className="font-medium">Previous</span>
+                                        </button>
+                                        <button
+                                            onClick={nextCard}
+                                            disabled={currentCardIndex === cards.length - 1}
+                                            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg"
+                                        >
+                                            <span className="font-medium">Next</span>
+                                            <ChevronRight size={20} />
+                                        </button>
+                                    </div>
                                 </div>
                             ) : (
                                 <div className="w-full h-64 rounded-xl border border-border bg-card flex items-center justify-center">
@@ -220,12 +271,9 @@ const FlashCardPage: React.FC = () => {
                         </div>
 
                         {/* AI Chat Panel - Always visible on desktop */}
-                        <div className="hidden lg:block w-[400px] h-[600px] bg-background border border-border rounded-lg overflow-hidden sticky top-28">
-                            <div className="h-full">
-                                
-                                <div className="h-[calc(100%)]">
-                                    <AIChat jobRoleId={roleId || ''} />
-                                </div>
+                        <div className="hidden lg:block w-full lg:w-[380px] flex-shrink-0">
+                            <div className="sticky top-28 bg-background border border-border rounded-lg overflow-hidden h-[600px]">
+                                <AIChat jobRoleId={roleId || ''} />
                             </div>
                         </div>
                     </div>
@@ -243,7 +291,6 @@ const FlashCardPage: React.FC = () => {
                         <AIChat jobRoleId={roleId || ''} />
                     </div>
                 </div>
-            </div>
             </div>
         </>
     );

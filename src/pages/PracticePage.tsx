@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@components/ui/card';
 import { Button } from '@components/ui/button';
-import { MessageSquare, Video, Mic, ArrowRight, CheckCircle2, Zap } from 'lucide-react';
+import { MessageSquare, Video, Mic, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DashboardNav } from '@layouts/DashboardNav';
 import { useAuth } from '@/core/contexts/legacy/AuthContext';
@@ -38,16 +38,6 @@ const practiceTypes = [
     gradient: ["#a855f7", "#8b5cf6"],
     to: "/voice-conversation",
     badge: null
-  },
-  {
-    id: "voice-live",
-    icon: <Zap className="h-6 w-6" />,
-    title: "Voice Practice (Live API)",
-    description: "Real-time conversational AI with native audio streaming - Ultra-low latency.",
-    features: ["Native audio streaming", "Unlimited quota", "Emotion understanding", "Natural interruptions"],
-    gradient: ["#ec4899", "#a855f7"],
-    to: "/voice-conversation-live",
-    badge: { text: "NEW", color: "bg-gradient-to-r from-pink-500 to-purple-500" }
   }
 ];
 
@@ -110,7 +100,7 @@ const Practice = () => {
         </div>
 
         {/* Practice Mode Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {practiceTypes.map((type, index) => (
             <motion.div
               key={type.id}
