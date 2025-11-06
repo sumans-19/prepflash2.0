@@ -12,17 +12,17 @@ const HomePage = () => {
       icon: <Lightbulb className="w-8 h-8" />,
       title: "Interactive Brush-Up",
       description: "Master key concepts with AI-generated flashcards and formula sheets",
-      color: "from-teal-500 to-emerald-500",
-      bgColor: "bg-teal-50 dark:bg-teal-900/20",
-      iconColor: "text-teal-600 dark:text-teal-400",
+      color: "from-indigo-500 to-purple-500",
+      bgColor: "bg-indigo-50 dark:bg-indigo-900/20",
+      iconColor: "text-indigo-400 dark:text-indigo-300",
       route: "/aptitude-brush-up",
       stats: "100+ Topics"
     },
     {
       icon: <BrainCircuit className="w-8 h-8" />,
       title: "Smart Question Bank",
-      description: "Practice with AI-powered questions tailored to your skill level",
-      color: "from-purple-500 to-pink-500",
+      description: "Practice with AI-powered questions tailored & Curated to your skill level",
+      color: "from-indigo-500 to-purple-500",
       bgColor: "bg-purple-50 dark:bg-purple-900/20",
       iconColor: "text-purple-600 dark:text-purple-400",
       route: "/aptitude-questions",
@@ -31,7 +31,7 @@ const HomePage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-blue-50 dark:from-gray-950 dark:via-purple-950/20 dark:to-gray-950">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50/30 to-blue-50 dark:from-gray-950 dark:via-purple-950/20 dark:to-gray-950">
       <DashboardNav />
       
       <div className="container mx-auto px-4 pt-28 pb-20">
@@ -48,18 +48,18 @@ const HomePage = () => {
             transition={{ type: "spring", stiffness: 100 }}
             className="inline-block mb-4"
           >
-            <span className="px-4 py-2 rounded-full bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-sm font-semibold">
+            <span className="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-100 to-secondary/10 dark:from-indigo-900/30 dark:to-secondary/30 border border-indigo-200 dark:border-indigo-800 text-primary dark:text-indigo-300 text-sm font-semibold">
               <Target className="w-4 h-4 inline mr-2" />
               Aptitude Mastery Hub
             </span>
           </motion.div>
           
-          <h1 className="text-5xl md:text-7xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400">
+          <h1 className="text-5xl md:text-7xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-indigo-600 to-secondary dark:from-primary dark:via-indigo-400 dark:to-secondary">
             Ace Every Test
           </h1>
           
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg mb-8">
-            Master quantitative aptitude with AI-powered learning tools. From formulas to practice questions, we've got you covered! 🚀
+            Master quantitative aptitude with AI-powered learning tools. From formulas to practice questions, we've got you covered!
           </p>
 
           {/* Stats Row */}
@@ -69,7 +69,7 @@ const HomePage = () => {
             transition={{ delay: 0.3 }}
             className="flex justify-center gap-8 mb-12"
           >
-            {[
+            {/* {[
               { icon: <BookOpen className="w-5 h-5" />, value: "100+", label: "Topics" },
               { icon: <BrainCircuit className="w-5 h-5" />, value: "500+", label: "Questions" },
               { icon: <TrendingUp className="w-5 h-5" />, value: "98%", label: "Success Rate" }
@@ -85,7 +85,7 @@ const HomePage = () => {
                   <div className="text-xs text-gray-600 dark:text-gray-400">{stat.label}</div>
                 </div>
               </motion.div>
-            ))}
+            ))} */}
           </motion.div>
         </motion.div>
 
@@ -141,7 +141,6 @@ const HomePage = () => {
                     className={`w-full py-4 px-6 rounded-xl font-bold text-white shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 bg-gradient-to-r ${feature.color} group/btn overflow-hidden relative`}
                   >
                     <span className="relative z-10 flex items-center gap-2">
-                      <Zap className="w-5 h-5" />
                       Start Learning
                       <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
                     </span>
@@ -171,9 +170,6 @@ const HomePage = () => {
           transition={{ delay: 0.8 }}
           className="text-center mt-16"
         >
-          <p className="text-gray-600 dark:text-gray-400 text-sm">
-            🎯 Track your progress • 📊 Get detailed analytics • 🏆 Compete with peers
-          </p>
         </motion.div>
       </div>
     </div>

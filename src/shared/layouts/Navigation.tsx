@@ -32,7 +32,7 @@ export function Navigation() {
     <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-lg border-b z-50 font-playfair">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="text-3xl font-bold flex items-center gap-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-playfair tracking-tight">
-          <Sparkles className="h-8 w-8 text-violet-400 drop-shadow-lg animate-pulse" />
+          <img src="/logo.png" alt="PrepFlash Logo" className="h-8 w-8" />
           PrepFlash
         </Link>
         <div className="flex items-center gap-6">

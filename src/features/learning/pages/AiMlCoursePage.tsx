@@ -188,11 +188,9 @@ const AIMLCourse = () => {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           {/* Left: PrepFlash Logo + Course Info */}
           <div className="flex items-center gap-6">
-            <Link to="/" className="text-3xl font-bold flex items-center gap-2 group">
-              <Sparkles className="h-8 w-8 text-purple-600 dark:text-purple-400 drop-shadow-lg group-hover:rotate-12 transition-transform duration-300" />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 dark:from-purple-400 dark:via-blue-400 dark:to-purple-400 tracking-tight">
-                PrepFlash
-              </span>
+            <Link to="/" className="text-3xl font-bold flex items-center gap-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-playfair tracking-tight">
+              <img src="/logo.png" alt="PrepFlash Logo" className="h-8 w-8" />
+              PrepFlash
             </Link>
             
             {/* Course Info Badge */}

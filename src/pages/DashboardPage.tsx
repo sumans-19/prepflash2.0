@@ -59,25 +59,21 @@ const Dashboard = () => {
         setTimeOfDay(hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening");
     }, []);
 
-    const getRandomEmoji = () => {
-        const emojis = ["💻", "🚀", "⚡", "🔥", "✨", "🎯", "🧠", "🔍"];
-        return emojis[Math.floor(Math.random() * emojis.length)];
-    };
 
     const sections = [
         {
             title: "Mock Interview",
-            icon: <Sparkles className="h-6 w-6" />,
+            // icon: <Sparkles className="h-6 w-6" />,
             description: "Master your interview skills with AI-powered mock interviews",
             features: ["Real-time AI feedback", "Video practice sessions", "Performance analytics"],
             to: "/practice",
             accentColor: "#a855f7",
             image: MockInterviewSVG2,
-            gradient: "from-purple-500 to-pink-500"
+            // gradient: "from-purple-100 to-pink-100"
         },
         {
             title: "Aptitude Analysis",
-            icon: <Terminal className="h-6 w-6" />,
+            // icon: <Terminal className="h-6 w-6" />,
             description: "Sharpen your problem-solving with targeted aptitude tests",
             features: ["Company-specific tests", "Difficulty levels", "Progress tracking"],
             to: "/aptitudehome",
@@ -87,7 +83,7 @@ const Dashboard = () => {
         },
         {
             title: "Preparation Toolkit",
-            icon: <BookMarked className="h-6 w-6" />,
+            // icon: <BookMarked className="h-6 w-6" />,
             description: "Everything you need to ace your technical interviews",
             features: ["Formula cards", "Flashcards", "Quick quizzes"],
             to: "/prep-kit",
@@ -97,7 +93,7 @@ const Dashboard = () => {
         },
         {
             title: "Learning ToolKit",
-            icon: <BookOpen className="h-6 w-6" />,
+            // icon: <BookOpen className="h-6 w-6" />,
             description: "Structured learning paths tailored to your goals",
             features: ["Role-based roadmaps", "Study resources", "Resume builder"],
             to: "/learningtoolkit",
@@ -107,7 +103,7 @@ const Dashboard = () => {
         },
         {
             title: "Community Collab",
-            icon: <Users className="h-6 w-6" />,
+            // icon: <Users className="h-6 w-6" />,
             description: "Connect, learn, and grow with fellow developers",
             features: ["Discussion forums", "Peer learning", "Tech insights"],
             to: "/community",
@@ -117,7 +113,7 @@ const Dashboard = () => {
         },
         {
             title: "Project Zone",
-            icon: <GitBranch className="h-6 w-6" />,
+            // icon: <GitBranch className="h-6 w-6" />,
             description: "Build real-world projects and showcase your skills",
             features: ["Project templates", "Code challenges", "Portfolio builder"],
             to: "/projects",
@@ -127,7 +123,7 @@ const Dashboard = () => {
         },
         {
             title: "Behavioral Hub",
-            icon: <User className="h-6 w-6" />,
+            // icon: <User className="h-6 w-6" />,
             description: "Master the soft skills that get you hired",
             features: ["Behavioral questions", "Communication tips", "Mock scenarios"],
             to: "/behaviour",
@@ -137,7 +133,7 @@ const Dashboard = () => {
         },
         {
             title: "Tech Trends",
-            icon: <Monitor className="h-6 w-6" />,
+            // icon: <Monitor className="h-6 w-6" />,
             description: "Stay ahead with the latest in technology",
             features: ["Daily tech news", "Industry trends", "Expert analysis"],
             to: "/tech-news",
@@ -147,7 +143,7 @@ const Dashboard = () => {
         },
         {
             title: "Resume Replit",
-            icon: <Zap className="h-6 w-6" />,
+            // icon: <Zap className="h-6 w-6" />,
             description: "Create ATS-friendly resumes that stand out",
             features: ["AI-powered builder", "ATS checker", "Multiple templates"],
             to: "/resume-builder",
@@ -157,7 +153,7 @@ const Dashboard = () => {
         },
         {
             title: "Job & Internships",
-            icon: <Target className="h-6 w-6" />,
+            // icon: <Target className="h-6 w-6" />,
             description: "Find your dream opportunity and prepare to ace it",
             features: ["Job listings", "Internships", "Application tracker"],
             to: "/jobs",
@@ -189,12 +185,12 @@ const Dashboard = () => {
                         </span>
                     </motion.div>
                     
-                    <h1 className="text-5xl md:text-7xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400">
-                        Good {timeOfDay}, {userName || "Developer"} {getRandomEmoji()}
+                    <h1 className="text-5xl md:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400">
+                        Good {timeOfDay}, {userName || "Developer"}!
                     </h1>
                     
                     <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-                        Your personalized tech preparation platform. Choose your path! 🚀
+                        Your personalized tech preparation platform. Choose your path! 
                     </p>
                 </motion.div>
 
@@ -232,9 +228,7 @@ const Dashboard = () => {
                                         className="absolute top-6 right-6 p-4 rounded-2xl shadow-lg backdrop-blur-sm border-2 border-white/50 dark:border-gray-700"
                                         style={{ backgroundColor: `${sections[0].accentColor}20` }}
                                     >
-                                        <div style={{ color: sections[0].accentColor }}>
-                                            {sections[0].icon}
-                                        </div>
+                                        
                                     </motion.div>
 
                                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -245,11 +239,7 @@ const Dashboard = () => {
 
                                 {/* Content Side */}
                                 <div className="p-8 md:p-12 space-y-6">
-                                    <div className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border border-purple-200 dark:border-purple-800">
-                                        <span className="text-purple-700 dark:text-purple-300 text-sm font-bold uppercase tracking-wider">
-                                            ⭐ Featured
-                                        </span>
-                                    </div>
+                                    
 
                                     <div className="flex items-center justify-between">
                                         <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-pink-600 dark:group-hover:from-purple-400 dark:group-hover:to-pink-400 transition-all">
@@ -289,7 +279,7 @@ const Dashboard = () => {
                                         }}
                                     >
                                         <span className="relative z-10 flex items-center gap-2">
-                                            <Zap className="w-6 h-6" />
+                                            
                                             Start Mock Interview
                                         </span>
                                         <motion.div 
@@ -348,9 +338,7 @@ const Dashboard = () => {
                                             backgroundColor: `${section.accentColor}20`
                                         }}
                                     >
-                                        <div style={{ color: section.accentColor }}>
-                                            {section.icon}
-                                        </div>
+                                        
                                     </motion.div>
 
                                     {/* Sparkle Effect on Hover */}
@@ -402,7 +390,6 @@ const Dashboard = () => {
                                         }}
                                     >
                                         <span className="relative z-10 flex items-center gap-2">
-                                            <Zap className="w-5 h-5" />
                                             Get Started
                                         </span>
                                         {/* Shine effect */}
@@ -427,43 +414,6 @@ const Dashboard = () => {
                     ))}
                 </div>
 
-                {/* Stats Section */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8 }}
-                    className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
-                >
-                    {[
-                        { label: 'Active Users', value: '10K+', color: '#a855f7', icon: <Users className="w-5 h-5" /> },
-                        { label: 'Practice Sessions', value: '50K+', color: '#3b82f6', icon: <Target className="w-5 h-5" /> },
-                        { label: 'Success Rate', value: '98%', color: '#ec4899', icon: <Sparkles className="w-5 h-5" /> }
-                    ].map((stat, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: 1 + i * 0.1 }}
-                            whileHover={{ scale: 1.05, y: -4 }}
-                            className="text-center p-6 rounded-2xl bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 shadow-lg hover:shadow-xl transition-all"
-                        >
-                            <div className="flex items-center justify-center gap-2 mb-2">
-                                <div style={{ color: stat.color }}>
-                                    {stat.icon}
-                                </div>
-                                <div 
-                                    className="text-3xl font-black"
-                                    style={{ color: stat.color }}
-                                >
-                                    {stat.value}
-                                </div>
-                            </div>
-                            <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                                {stat.label}
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
             </div>
         </div>
     );
