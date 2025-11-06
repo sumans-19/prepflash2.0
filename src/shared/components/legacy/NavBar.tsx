@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Moon, Sun, Sparkles } from 'lucide-react';
 import { Button } from './ui/button';
+import { Link } from 'react-router-dom';
 
 export function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,10 +22,10 @@ export function NavBar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <div className="flex items-center">
-            <a href="#" className="flex items-center space-x-2">
-              <Sparkles className="w-8 h-8 text-purple-500" />
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">PrepMaster</span>
-            </a>
+            <Link to="/" className="flex items-center gap-2 text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-playfair tracking-tight">
+              <img src="/logo.png" alt="PrepFlash Logo" className="h-8 w-8" />
+              PrepFlash
+            </Link>
           </div>
 
           <nav className="hidden md:flex items-center space-x-8">

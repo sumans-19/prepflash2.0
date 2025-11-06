@@ -2,9 +2,9 @@
 import { Navigation } from "@layouts/Navigation";
 import { Hero } from "@layouts/Hero";
 import { Features } from "@components/Features";
-import  {PracticeMode}  from "@components/PracticeMode";
+// import  {PracticeMode}  from "@components/PracticeMode";
 import ParticlesBackground from '@components/legacy/ParticlesBackground';
-import InterviewModesDemo from "@components/InterviewModesDemo";
+// import InterviewModesDemo from "@components/InterviewModesDemo";
 import {AnalyticsInsights} from "@components/AnalyticsInsights";
 import { AnimatedBackground } from '@components/legacy/AnimatedBackground';
 import HowItWorksSection from '@components/legacy/HowItWorksSection';
